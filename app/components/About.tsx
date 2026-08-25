@@ -71,7 +71,7 @@ export default function About() {
             Building things with care
           </h2>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            Full Stack MERN Developer with hands-on experience in building scalable web applications using MongoDB, Express.js, React.js, and Node.js. Skilled in developing REST APIs, authentication systems, and responsive user interfaces.
+            Full Stack Software Developer with hands-on experience building scalable web applications (MongoDB, Express.js, React.js, Node.js), backend services with Python and FastAPI, and mobile apps with React Native. Skilled in developing REST APIs, authentication systems, and responsive interfaces across platforms.
           </p>
         </motion.div>
 

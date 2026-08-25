@@ -26,7 +26,7 @@ const AiAssistant = dynamic(
   { ssr: false }
 );
 
-const primaryRole = 'Full Stack MERN Developer';
+const primaryRole = 'Full Stack Software Developer';
 
 const COLORS = ['#38bdf8', '#0ea5e9', '#06b6d4', '#818cf8'];
 
@@ -263,8 +263,8 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.9 }}
             className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-11 max-w-xl mx-auto lg:mx-0 leading-relaxed tracking-[-0.01em]"
           >
-            Passionate Full Stack MERN Developer skilled in React.js, Node.js, Express.js, MongoDB, and
-            modern web technologies. I build clean, scalable, user-first products from idea to deployment.
+            Passionate Full Stack Software Developer skilled in React.js, Node.js, Express.js, MongoDB,
+            Python, FastAPI, and React Native. I build clean, scalable, user-first products across web and mobile, from idea to deployment.
           </motion.p>
 
           <motion.div
@@ -341,7 +341,7 @@ export default function Hero() {
             <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/10" style={{ transform: 'translateZ(20px)' }}>
               <Image
                 src="/images/darshan-2.jpg"
-                alt="Darshan Giri Goswami — Full Stack MERN Developer"
+                alt="Darshan Giri Goswami — Full Stack Software Developer"
                 fill
                 sizes="(min-width: 1024px) 22rem, (min-width: 640px) 20rem, 18rem"
                 className="object-cover"
@@ -351,7 +351,7 @@ export default function Hero() {
               <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <p className="text-white font-semibold text-sm leading-tight">Darshan Giri Goswami</p>
-                <p className="text-white/70 text-xs">Full Stack MERN Developer</p>
+                <p className="text-white/70 text-xs">Full Stack Software Developer</p>
               </div>
             </div>
 

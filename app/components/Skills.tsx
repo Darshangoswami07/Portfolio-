@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Code2, Server, Database, Cloud, Wrench, Rocket, type LucideIcon } from 'lucide-react';
+import { Code2, Server, Database, Cloud, Wrench, Rocket, Smartphone, type LucideIcon } from 'lucide-react';
 import { useMouseGlow } from '../hooks/useMouseGlow';
 
 interface SkillItem {
@@ -37,6 +37,8 @@ const skillGroups: SkillGroup[] = [
     items: [
       { name: 'Node.js', level: 80 },
       { name: 'Express.js', level: 80 },
+      { name: 'Python', level: 70 },
+      { name: 'FastAPI', level: 65 },
       { name: 'REST APIs', level: 85 },
       { name: 'JWT Authentication', level: 75 },
       { name: 'Socket.io', level: 60 },
@@ -61,6 +63,14 @@ const skillGroups: SkillGroup[] = [
       { name: 'AWS S3', level: 55 },
       { name: 'CI/CD Basics', level: 50 },
       { name: 'Vercel Deployment', level: 70 },
+    ],
+  },
+  {
+    category: 'Mobile',
+    icon: Smartphone,
+    gradient: 'from-cyan-500 to-blue-500',
+    items: [
+      { name: 'React Native', level: 65 },
     ],
   },
   {

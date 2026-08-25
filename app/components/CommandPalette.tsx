@@ -61,7 +61,7 @@ export default function CommandPalette() {
       { id: 'experience', label: 'Go to Experience & Education', group: 'Navigate', icon: Briefcase, action: () => goTo('#experience') },
       { id: 'skills', label: 'Go to Skills', group: 'Navigate', icon: Code2, action: () => goTo('#skills') },
       { id: 'projects', label: 'Go to Projects', group: 'Navigate', icon: FolderGit2, action: () => goTo('#projects') },
-      { id: 'github', label: 'Go to GitHub Activity', group: 'Navigate', icon: Github, action: () => goTo('#github') },
+      { id: 'github-activity', label: 'Go to GitHub Activity', group: 'Navigate', icon: Github, action: () => goTo('#github') },
       { id: 'resume', label: 'Go to Resume', group: 'Navigate', icon: FileText, action: () => goTo('#resume') },
       { id: 'faq', label: 'Go to FAQ', group: 'Navigate', icon: FileText, action: () => goTo('#faq') },
       { id: 'contact', label: 'Go to Contact', group: 'Navigate', icon: Mail, action: () => goTo('#contact') },
@@ -104,7 +104,7 @@ export default function CommandPalette() {
         },
       },
       {
-        id: 'github',
+        id: 'github-profile',
         label: 'Open GitHub Profile',
         group: 'Links',
         icon: Github,

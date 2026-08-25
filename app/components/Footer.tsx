@@ -29,7 +29,7 @@ export default function Footer() {
               Darshan<span className="text-blue-500">.</span>
             </h3>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs">
-              Passionate Full Stack MERN Developer building scalable, user-focused web applications.
+              Passionate Full Stack Software Developer building scalable, user-focused web and mobile applications.
             </p>
           </div>
 
@@ -37,22 +37,22 @@ export default function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">Quick Links</h4>
             <ul className="space-y-2.5">
               <li>
-                <Link href="#home" className="text-sm text-zinc-400 hover:text-white transition-colors">
+                <Link href="/#home" className="text-sm text-zinc-400 hover:text-white transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="#about" className="text-sm text-zinc-400 hover:text-white transition-colors">
+                <Link href="/#about" className="text-sm text-zinc-400 hover:text-white transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="#projects" className="text-sm text-zinc-400 hover:text-white transition-colors">
+                <Link href="/#projects" className="text-sm text-zinc-400 hover:text-white transition-colors">
                   Projects
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="text-sm text-zinc-400 hover:text-white transition-colors">
+                <Link href="/#contact" className="text-sm text-zinc-400 hover:text-white transition-colors">
                   Contact
                 </Link>
               </li>

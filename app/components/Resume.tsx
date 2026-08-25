@@ -64,7 +64,7 @@ export default function Resume() {
                   </h3>
                 </div>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400">
-                  Full Stack MERN Developer · React.js, Node.js, Express.js, MongoDB
+                  Full Stack Software Developer · React.js, Node.js, Python, FastAPI, React Native
                 </p>
               </div>
 

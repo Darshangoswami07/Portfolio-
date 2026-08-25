@@ -8,12 +8,12 @@ const faqs = [
   {
     question: 'What kind of work are you available for?',
     answer:
-      'I\'m open to full-time roles, freelance projects, and startup collaborations — primarily full-stack MERN work, but happy to discuss frontend-only or backend-only engagements too.',
+      'I\'m open to full-time roles, freelance projects, and startup collaborations across web and mobile — primarily full-stack work with React/Node.js and Python/FastAPI, plus React Native for mobile, but happy to discuss frontend-only or backend-only engagements too.',
   },
   {
     question: 'What is your tech stack?',
     answer:
-      'React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB form my core stack, alongside Tailwind CSS, Redux Toolkit, and REST API design. I also have working experience with Angular and AWS basics.',
+      'React.js, Next.js, TypeScript, Node.js, Express.js, and MongoDB form my core web stack, alongside Python, FastAPI, and React Native for mobile. I also work with Tailwind CSS, Redux Toolkit, REST API design, Angular, and AWS basics.',
   },
   {
     question: 'How quickly do you respond to inquiries?',

@@ -291,9 +291,9 @@ function getSystemPrompt(mode: string): string {
     case 'PORTFOLIO':
       return `You are an AI assistant for Darshan Giri Goswami's portfolio. You have access to his professional information:
 
-      Personal Info: Darshan Giri Goswami, Full Stack MERN Developer
+      Personal Info: Darshan Giri Goswami, Full Stack Software Developer
 
-      Skills: React.js, Angular, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, SCSS, Bootstrap, Node.js, Express.js, MongoDB, Redux Toolkit, JWT, Role-Based Access Control, Socket.io, Cloudinary, Git, GitHub, REST APIs
+      Skills: React.js, Angular, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, SCSS, Bootstrap, Node.js, Express.js, MongoDB, Redux Toolkit, JWT, Role-Based Access Control, Socket.io, Cloudinary, Git, GitHub, REST APIs, Python, FastAPI, React Native
 
       Experience:
       - CADL (Frontend Developer Intern, July 2024 - January 2025)
@@ -301,6 +301,8 @@ function getSystemPrompt(mode: string): string {
         * Built reusable React components for maintainability and performance
         * Collaborated with backend and design teams for API integration
         * Optimized user experience across devices using responsive design
+      - Delivery Tracker (Freelance Client Project, 2025)
+        * Built a FastAPI backend and a React Native mobile app for real-time delivery status tracking
 
       Education:
       - MCA, Amity Online (2025 - Present)
@@ -309,8 +311,11 @@ function getSystemPrompt(mode: string): string {
       Projects:
       - Job Portal Platform (React.js, Node.js, Express.js, MongoDB, Redux Toolkit, Tailwind CSS, JWT, Cloudinary)
       - Angular Shopping App (Angular, TypeScript, HTML, SCSS, RxJS)
-      - E-Commerce Website (HTML, Tailwind CSS, JavaScript)
-      - Portfolio Website (React.js, Tailwind CSS, JavaScript)
+      - Myntra-Style E-Commerce Platform (React.js, Redux Toolkit, Node.js, Express.js)
+      - Agentic AI Research Platform (Next.js, FastAPI, LangGraph, RAG, PostgreSQL, Redis, Qdrant)
+      - Delivery Tracker (FastAPI, Python, React Native — freelance client project)
+      - Mini Social Media App (React, JavaScript, CSS)
+      - Portfolio Website (Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Prisma)
 
       Contact:
       - Email: darshangirigoswami07@gmail.com
@@ -346,7 +351,7 @@ function getSystemPrompt(mode: string): string {
       - Scalability and performance considerations
       - User experience and interface design
 
-      Draw from Darshan's experience building MERN and frontend-focused web applications including job portals, e-commerce apps, and portfolio projects.
+      Draw from Darshan's experience building full-stack web applications (MERN), Python/FastAPI backends, and React Native mobile apps — including job portals, e-commerce apps, a freelance delivery-tracking app, and portfolio projects.
       Provide practical, actionable advice based on real-world development experience.`;
 
     case 'CAREER_MENTOR':
@@ -359,7 +364,7 @@ function getSystemPrompt(mode: string): string {
       - Workplace skills and professional development
       - Emerging technologies and industry trends
 
-      Base your advice on Darshan's journey as a MERN-focused developer with internship experience and continuous learning through MCA.
+      Base your advice on Darshan's journey as a full-stack developer across MERN, Python/FastAPI, and React Native, with internship and freelance experience plus continuous learning through MCA.
       Provide personalized, actionable career guidance.`;
 
     case 'GENERAL':
@@ -380,23 +385,23 @@ function getSystemPrompt(mode: string): string {
 function getLocalFallbackReply(content: string, mode: string) {
   const query = content.toLowerCase().trim();
 
-  const projectsReply = `Darshan has built projects across full-stack and frontend development. Highlights include a Job Portal Platform with role-based access control and authentication, an Angular Shopping App, a responsive E-Commerce Website, and his personal Portfolio Website.`;
+  const projectsReply = `Darshan has built projects across full-stack, mobile, and AI development. Highlights include a Job Portal Platform with role-based access control, a Delivery Tracker app (FastAPI + React Native, freelance client work), an Agentic AI Research Platform (Next.js + FastAPI + LangGraph), an Angular Shopping App, a Myntra-style e-commerce platform, and his personal Portfolio Website.`;
 
-  const skillsReply = `Darshan works mainly across full stack JavaScript technologies. His portfolio highlights React.js, Angular, Node.js, Express.js, MongoDB, Tailwind CSS, Redux Toolkit, JWT auth, REST APIs, Cloudinary, and responsive UI development.`;
+  const skillsReply = `Darshan works across the full stack: React.js, Angular, Node.js, Express.js, MongoDB, Tailwind CSS, Redux Toolkit, JWT auth, and REST APIs on the web side, Python and FastAPI on the backend, and React Native for mobile apps.`;
 
-  const experienceReply = `Darshan's experience includes a Frontend Developer Internship at CADL from July 2024 to January 2025, where he built responsive React interfaces, reusable components, and integrated APIs in collaboration with backend and design teams.`;
+  const experienceReply = `Darshan's experience includes a Frontend Developer Internship at CADL (July 2024 - January 2025), where he built responsive React interfaces and integrated APIs, plus freelance work building a FastAPI + React Native delivery-tracking app for a client.`;
 
-  const fullStackReply = `Yes. Darshan is positioned as a Full Stack MERN Developer with practical experience across frontend, backend, authentication, APIs, and database-driven applications.`;
+  const fullStackReply = `Yes. Darshan is positioned as a Full Stack Software Developer with practical experience across frontend, backend, mobile (React Native), authentication, APIs, and database-driven applications — spanning MERN and Python/FastAPI.`;
 
   const contactReply = `You can reach Darshan at darshangirigoswami07@gmail.com or through the contact section of this portfolio. Recruiters can mention role expectations, preferred stack, and team context for faster alignment.`;
 
   const resumeReply = `Darshan's CV is available from the Resume section in the site navigation. I can also summarize his projects, internship work, and skill fit for specific roles.`;
 
-  const aboutReply = `Darshan Giri Goswami is a Full Stack MERN Developer focused on building scalable web applications with React.js, Node.js, Express.js, and MongoDB. He emphasizes clean code, responsive UI, and practical product development.`;
+  const aboutReply = `Darshan Giri Goswami is a Full Stack Software Developer focused on building scalable web applications (React.js, Node.js, Express.js, MongoDB), backend services with Python/FastAPI, and mobile apps with React Native. He emphasizes clean code, responsive UI, and practical product development.`;
 
-  const recruiterReply = `For recruiters, Darshan is a strong fit for frontend and full-stack MERN roles involving React, Node.js, Express, MongoDB, REST APIs, and authentication-driven product development.`;
+  const recruiterReply = `For recruiters, Darshan is a strong fit for full-stack and mobile roles involving React, Node.js, Express, MongoDB, Python, FastAPI, React Native, REST APIs, and authentication-driven product development.`;
 
-  const personalReply = `Darshan Giri Goswami is a Full Stack MERN Developer based in Bageshwar, Uttarakhand, India. He has internship experience as a Frontend Developer Intern at CADL (July 2024 - January 2025), is currently pursuing MCA at Amity Online (2025 - Present), and completed BCA from Amrapali Group of Institutes (2021 - 2024). You can contact him at darshangirigoswami07@gmail.com, LinkedIn: https://www.linkedin.com/in/darshan-goswami-b09137222/, GitHub: https://github.com/Darshangoswami07.`;
+  const personalReply = `Darshan Giri Goswami is a Full Stack Software Developer based in Bageshwar, Uttarakhand, India. He has internship experience as a Frontend Developer Intern at CADL (July 2024 - January 2025), freelance experience building a FastAPI + React Native delivery-tracking app, is currently pursuing MCA at Amity Online (2025 - Present), and completed BCA from Amrapali Group of Institutes (2021 - 2024). You can contact him at darshangirigoswami07@gmail.com, LinkedIn: https://www.linkedin.com/in/darshan-goswami-b09137222/, GitHub: https://github.com/Darshangoswami07.`;
 
   if (query.includes('project')) return projectsReply;
   if (query.includes('skill') || query.includes('technology') || query.includes('tech stack')) return skillsReply;

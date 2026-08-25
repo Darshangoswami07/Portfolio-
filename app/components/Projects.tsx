@@ -3,14 +3,12 @@
 import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, FolderGit2 } from 'lucide-react';
-import { projects, type Project } from '../data/projects';
+import { projects } from '../data/projects';
 import ProjectCard from './ProjectCard';
-import CaseStudyModal from './CaseStudyModal';
 
 export default function Projects() {
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<string>('All');
-  const [caseStudyProject, setCaseStudyProject] = useState<Project | null>(null);
 
   const filters = useMemo(() => {
     const tags = new Set<string>();
@@ -112,12 +110,7 @@ export default function Projects() {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             >
               {filteredProjects.map((project, index) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  index={index}
-                  onOpenCaseStudy={setCaseStudyProject}
-                />
+                <ProjectCard key={project.id} project={project} index={index} />
               ))}
             </motion.div>
           ) : (
@@ -144,8 +137,6 @@ export default function Projects() {
           )}
         </AnimatePresence>
       </div>
-
-      <CaseStudyModal project={caseStudyProject} onClose={() => setCaseStudyProject(null)} />
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { projects } from './data/projects';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://portfolio-rouge-ten-ric6b2uei5.vercel.app';
 
@@ -10,5 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 1,
     },
+    ...projects.map((project) => ({
+      url: `${siteUrl}/projects/${project.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ];
 }

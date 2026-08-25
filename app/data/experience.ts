@@ -29,6 +29,22 @@ export const experiences: Experience[] = [
     type: "internship"
   },
   {
+    // TODO: verify exact duration for this freelance engagement.
+    id: 4,
+    title: "Delivery Tracker — Freelance Client Project",
+    company: "Freelance",
+    location: "Remote",
+    duration: "2025",
+    description: "Built a real-time delivery tracking app for a freelance client: a FastAPI backend paired with a React Native mobile app for order status updates.",
+    technologies: ["Python", "FastAPI", "React Native", "REST APIs"],
+    achievements: [
+      "Designed and built a FastAPI backend serving a REST API for order/delivery status",
+      "Built a cross-platform React Native mobile app for customers and delivery staff",
+      "Delivered end-to-end as a freelance engagement, from requirements to handoff"
+    ],
+    type: "project"
+  },
+  {
     id: 2,
     title: "Master of Computer Applications (MCA)",
     company: "Amity Online",

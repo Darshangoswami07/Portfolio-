@@ -2,6 +2,7 @@ export type ProjectStatus = 'Live' | 'Completed' | 'In Progress';
 
 export interface Project {
   id: number;
+  slug: string;
   title: string;
   description: string;
   longDescription: string;
@@ -19,6 +20,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 1,
+    slug: 'jobhub-job-portal-platform',
     title: 'JobHub — Job Portal Platform',
     description:
       'A full-stack job portal with Student and Recruiter roles, secure authentication, role-based access control, and file upload support.',
@@ -41,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     id: 2,
+    slug: 'portfolio-website',
     title: 'Portfolio Website',
     description:
       'A personal portfolio showcasing projects, skills, experience, and an AI assistant, built with a modern, fully responsive design.',
@@ -63,6 +66,7 @@ export const projects: Project[] = [
   },
   {
     id: 3,
+    slug: 'angular-shopping-app',
     title: 'Angular Shopping App',
     description:
       'A responsive e-commerce application featuring product listing, category filtering, and shopping cart workflows for a smooth shopping experience.',
@@ -83,6 +87,7 @@ export const projects: Project[] = [
   },
   {
     id: 4,
+    slug: 'myntra-style-ecommerce-platform',
     title: 'Myntra-Style E-Commerce Platform',
     description:
       'A full-stack e-commerce application inspired by Myntra, with dynamic product listings, cart management, and scalable state handling.',
@@ -103,6 +108,7 @@ export const projects: Project[] = [
   },
   {
     id: 5,
+    slug: 'agentic-ai-research-platform',
     title: 'Agentic AI Research Platform',
     description:
       'A production-ready agentic AI research platform combining LangGraph orchestration, retrieval-augmented generation, and a scalable backend.',
@@ -122,6 +128,7 @@ export const projects: Project[] = [
   },
   {
     id: 6,
+    slug: 'mini-social-media-app',
     title: 'Mini Social Media App',
     description:
       'A React-based social feed app built with hooks — create, view, and delete posts through a clean, minimal UI.',
@@ -138,4 +145,37 @@ export const projects: Project[] = [
     ],
     githubUrl: 'https://github.com/Darshangoswami07/mini-social-media',
   },
+  {
+    // TODO: freelance client project — verify status, feature list, and add a GitHub/live link if one can be shared publicly.
+    id: 7,
+    slug: 'delivery-tracker',
+    title: 'Delivery Tracker',
+    description:
+      'A real-time delivery tracking app built for a freelance client, with a FastAPI backend and a React Native mobile app for order status updates.',
+    longDescription:
+      'Delivery Tracker is a freelance client project pairing a Python/FastAPI backend with a React Native mobile app. It lets customers and delivery staff track order status in real time, from dispatch through delivery, with a clean, minimal mobile UI backed by a REST API.',
+    status: 'Completed',
+    tags: ['FastAPI', 'Python', 'React Native', 'REST APIs'],
+    filterTags: ['FastAPI', 'React Native', 'Python'],
+    features: [
+      'Real-time delivery status tracking',
+      'FastAPI backend with a REST API',
+      'Cross-platform React Native mobile app',
+      'Built and delivered as a freelance client project',
+    ],
+    featured: true,
+  },
 ];
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((project) => project.slug === slug);
+}
+
+export function getAdjacentProjects(slug: string): { prev: Project | null; next: Project | null } {
+  const index = projects.findIndex((project) => project.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: projects[(index - 1 + projects.length) % projects.length],
+    next: projects[(index + 1) % projects.length],
+  };
+}

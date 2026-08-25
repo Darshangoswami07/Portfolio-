@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ExternalLink, Github, FileText, CheckCircle2, Sparkles } from 'lucide-react';
 import type { Project } from '../data/projects';
 
@@ -21,10 +22,9 @@ const statusDot: Record<Project['status'], string> = {
 interface ProjectCardProps {
   project: Project;
   index: number;
-  onOpenCaseStudy: (project: Project) => void;
 }
 
-export default function ProjectCard({ project, index, onOpenCaseStudy }: ProjectCardProps) {
+export default function ProjectCard({ project, index }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   const x = useMotionValue(0.5);
@@ -154,13 +154,13 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
                 <span>Live Demo</span>
               </a>
             )}
-            <button
-              onClick={() => onOpenCaseStudy(project)}
+            <Link
+              href={`/projects/${project.slug}`}
               className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
             >
               <FileText size={16} />
               <span>Case Study</span>
-            </button>
+            </Link>
           </div>
         </div>
       </motion.div>

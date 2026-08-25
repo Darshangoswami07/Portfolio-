@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-rouge-ten-ric6b2uei5.vercel.app";
-const title = "Darshan Giri Goswami — Full Stack MERN Developer";
+const title = "Darshan Giri Goswami — Full Stack Software Developer";
 const description =
-  "Portfolio of Darshan Giri Goswami, a Full Stack MERN Developer skilled in React.js, Node.js, Express.js, and MongoDB. Explore projects, experience, and get in touch.";
+  "Portfolio of Darshan Giri Goswami, a Full Stack Software Developer skilled in React.js, Node.js, Express.js, MongoDB, Python, FastAPI, and React Native. Explore projects, experience, and get in touch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,9 +30,13 @@ export const metadata: Metadata = {
   keywords: [
     "Darshan Giri Goswami",
     "Full Stack Developer",
+    "Software Developer",
     "MERN Stack Developer",
     "React Developer",
     "Node.js Developer",
+    "Python Developer",
+    "FastAPI Developer",
+    "React Native Developer",
     "Web Developer Portfolio",
   ],
   authors: [{ name: "Darshan Giri Goswami" }],
@@ -81,6 +85,31 @@ export const viewport: Viewport = {
   ],
 };
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Darshan Giri Goswami",
+  url: siteUrl,
+  image: `${siteUrl}/images/darshan-2.jpg`,
+  jobTitle: "Full Stack Software Developer",
+  description,
+  sameAs: [
+    "https://github.com/Darshangoswami07",
+    "https://www.linkedin.com/in/darshan-goswami-b09137222/",
+  ],
+  knowsAbout: [
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "TypeScript",
+    "Next.js",
+    "Python",
+    "FastAPI",
+    "React Native",
+  ],
+};
+
 const themeInitScript = `
 (function () {
   try {
@@ -104,6 +133,10 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
       </head>
       <body suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <AppChrome>{children}</AppChrome>

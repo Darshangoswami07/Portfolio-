@@ -23,6 +23,9 @@ const technologies = [
   { name: 'Cloudinary', weight: 'sm' },
   { name: 'Postman', weight: 'sm' },
   { name: 'HTML5 & CSS3', weight: 'md' },
+  { name: 'Python', weight: 'md' },
+  { name: 'FastAPI', weight: 'sm' },
+  { name: 'React Native', weight: 'sm' },
 ];
 
 const weightClasses: Record<string, string> = {

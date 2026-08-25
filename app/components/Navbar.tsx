@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { Search, Github } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
@@ -24,6 +25,9 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('#home');
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === '/';
 
   const { scrollYProgress } = useScroll();
   const progressWidth = useSpring(scrollYProgress, {
@@ -83,9 +87,13 @@ export default function Navbar() {
 
   const handleNavClick = useCallback((href: string) => {
     setIsOpen(false);
+    if (!isHome) {
+      router.push(`/${href}`);
+      return;
+    }
     const element = document.querySelector(href);
     element?.scrollIntoView({ behavior: 'smooth' });
-  }, []);
+  }, [isHome, router]);
 
   return (
     <>
