@@ -12,23 +12,23 @@ const typeMeta: Record<
   work: {
     label: 'Work',
     icon: Briefcase,
-    dot: 'bg-orange-500',
-    ring: 'ring-orange-500/20',
-    badge: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
+    dot: 'bg-blue-500',
+    ring: 'ring-blue-500/20',
+    badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
   },
   internship: {
     label: 'Internship',
     icon: Rocket,
-    dot: 'bg-amber-500',
-    ring: 'ring-amber-500/20',
-    badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+    dot: 'bg-cyan-500',
+    ring: 'ring-cyan-500/20',
+    badge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
   },
   project: {
     label: 'Project',
     icon: Code2,
-    dot: 'bg-amber-500',
-    ring: 'ring-amber-500/20',
-    badge: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+    dot: 'bg-cyan-500',
+    ring: 'ring-cyan-500/20',
+    badge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
   },
   education: {
     label: 'Education',
@@ -79,7 +79,7 @@ export default function Experience() {
           {/* Animated fill that draws in as you scroll */}
           <motion.div
             style={{ scaleY: lineProgress }}
-            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px origin-top bg-linear-to-b from-orange-500 via-amber-400 to-blue-500 md:-translate-x-1/2"
+            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px origin-top bg-linear-to-b from-blue-500 via-cyan-400 to-blue-500 md:-translate-x-1/2"
           />
 
           <div className="space-y-10 md:space-y-12">
@@ -136,7 +136,7 @@ export default function Experience() {
                           <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-1 tracking-tight">
                             {experience.title}
                           </h3>
-                          <h4 className="text-sm font-medium text-orange-600 dark:text-amber-400 mb-3">
+                          <h4 className="text-sm font-medium text-blue-600 dark:text-cyan-400 mb-3">
                             {experience.company}
                           </h4>
 
@@ -176,7 +176,7 @@ export default function Experience() {
                               <ul className="text-sm text-zinc-600 dark:text-zinc-300 space-y-1.5">
                                 {experience.achievements.map((achievement, idx) => (
                                   <li key={idx} className="flex items-start">
-                                    <span className="text-orange-500 mr-2">•</span>
+                                    <span className="text-blue-500 mr-2">•</span>
                                     {achievement}
                                   </li>
                                 ))}

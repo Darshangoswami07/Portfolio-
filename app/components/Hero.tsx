@@ -26,9 +26,9 @@ const AiAssistant = dynamic(
   { ssr: false }
 );
 
-const roles = ['Full Stack MERN Developer', 'React.js • Node.js • Express.js', 'MongoDB • REST APIs • Tailwind CSS'];
+const primaryRole = 'Full Stack MERN Developer';
 
-const COLORS = ['#fbbf24', '#fb923c', '#f97316', '#818cf8'];
+const COLORS = ['#38bdf8', '#0ea5e9', '#06b6d4', '#818cf8'];
 
 const resumePath = '/resume/Darshan_Giri_Goswami_CV.pdf';
 
@@ -44,11 +44,11 @@ const floatingIcons = [
 ];
 
 const techBadges = [
-  { label: 'React', Icon: Code2, className: '-top-5 -left-8 sm:-left-12', duration: 5, delay: 0 },
-  { label: 'Node.js', Icon: Server, className: 'top-10 -right-9 sm:-right-16', duration: 6, delay: 0.4 },
-  { label: 'MongoDB', Icon: Database, className: 'bottom-20 -left-10 sm:-left-16', duration: 5.5, delay: 0.8 },
-  { label: 'TypeScript', Icon: FileCode2, className: 'bottom-6 -right-6 sm:-right-12', duration: 6.5, delay: 1.2 },
-  { label: 'Tailwind', Icon: Palette, className: '-bottom-5 left-10', duration: 5.2, delay: 1.6 },
+  { label: 'React', Icon: Code2, className: 'top-2 -left-20 sm:-left-24', duration: 5, delay: 0 },
+  { label: 'Node.js', Icon: Server, className: 'top-1/3 -right-16 sm:-right-24', duration: 6, delay: 0.4 },
+  { label: 'MongoDB', Icon: Database, className: 'bottom-1/3 -left-16 sm:-left-24', duration: 5.5, delay: 0.8 },
+  { label: 'TypeScript', Icon: FileCode2, className: 'bottom-2 -right-20 sm:-right-24', duration: 6.5, delay: 1.2 },
+  { label: 'Tailwind', Icon: Palette, className: '-bottom-12 left-1/4', duration: 5.2, delay: 1.6 },
 ];
 
 function makeParticles() {
@@ -113,16 +113,13 @@ function Magnetic({ children, strength = 0.35 }: { children: React.ReactNode; st
 }
 
 export default function Hero() {
-  const [roleIndex, setRoleIndex] = useState(0);
   const [isAiSectionOpen, setIsAiSectionOpen] = useState(false);
-  const [displayed, setDisplayed] = useState('');
-  const [deleting, setDeleting] = useState(false);
   const [particles, setParticles] = useState<ReturnType<typeof makeParticles>>([]);
   const buttonsRef = useRef<HTMLDivElement>(null);
 
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(640px circle at ${mouseX}px ${mouseY}px, rgba(249, 115, 22, 0.14), transparent 75%)`;
+  const spotlight = useMotionTemplate`radial-gradient(640px circle at ${mouseX}px ${mouseY}px, rgba(37, 99, 235, 0.14), transparent 75%)`;
 
   // Card tilt, driven by pointer position relative to the card itself
   const cardX = useMotionValue(0.5);
@@ -133,25 +130,6 @@ export default function Hero() {
   useEffect(() => {
     setParticles(makeParticles());
   }, []);
-
-  useEffect(() => {
-    const role = roles[roleIndex];
-    let t: ReturnType<typeof setTimeout>;
-    if (!deleting && displayed === role) {
-      t = setTimeout(() => setDeleting(true), 2000);
-    } else if (deleting && displayed === '') {
-      setDeleting(false);
-      setRoleIndex((i) => (i + 1) % roles.length);
-    } else {
-      t = setTimeout(() => {
-        setDisplayed(deleting
-          ? role.slice(0, displayed.length - 1)
-          : role.slice(0, displayed.length + 1)
-        );
-      }, deleting ? 40 : 70);
-    }
-    return () => clearTimeout(t);
-  }, [displayed, deleting, roleIndex]);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.querySelector(sectionId);
@@ -222,7 +200,7 @@ export default function Hero() {
             animate={{ y: [0, -16, 0], rotate: [0, 6, -6, 0] }}
             transition={{ duration, delay, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <Icon className="w-5 h-5 text-orange-500/70 dark:text-amber-400/70" />
+            <Icon className="w-5 h-5 text-blue-600/70 dark:text-cyan-400/70" />
           </motion.div>
         ))}
       </div>
@@ -247,7 +225,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-sm font-semibold tracking-[0.2em] uppercase text-orange-600 dark:text-amber-400 mb-4"
+            className="text-sm font-semibold tracking-[0.2em] uppercase text-blue-600 dark:text-cyan-400 mb-4"
           >
             Hi, I&apos;m
           </motion.p>
@@ -262,7 +240,7 @@ export default function Hero() {
               <motion.span
                 key={word}
                 variants={nameWordVariants}
-                className={i === nameWords.length - 1 ? 'text-shimmer' : ''}
+                className={i === nameWords.length - 1 ? 'text-blue-600 dark:text-blue-400' : ''}
               >
                 {word}
               </motion.span>
@@ -273,11 +251,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="inline-flex items-center gap-2 pill-badge font-mono text-orange-600 dark:text-amber-400 mb-7"
+            className="inline-flex items-center gap-2 pill-badge text-blue-600 dark:text-cyan-400 mb-7"
           >
-            <span className="text-zinc-400 dark:text-zinc-500">{'>'}</span>
-            <span>{displayed}</span>
-            <span className="cursor-blink">|</span>
+            <Terminal className="w-3.5 h-3.5" />
+            <span>{primaryRole}</span>
           </motion.div>
 
           <motion.p
@@ -314,7 +291,7 @@ export default function Hero() {
               >
                 <span
                   className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
-                  style={{ background: 'conic-gradient(from 0deg, #f97316, #fbbf24, #6366f1, #f97316)' }}
+                  style={{ background: 'conic-gradient(from 0deg, #2563eb, #06b6d4, #0ea5e9, #2563eb)' }}
                   aria-hidden="true"
                 />
                 <span className="absolute inset-[1.5px] rounded-full bg-white dark:bg-zinc-950 -z-10 group-hover:bg-white/90 dark:group-hover:bg-zinc-950/90 transition-colors" aria-hidden="true" />
@@ -326,7 +303,7 @@ export default function Hero() {
             <Magnetic strength={0.25}>
               <button
                 onClick={() => scrollToSection('#contact')}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 backdrop-blur hover:border-orange-400/60 hover:text-orange-600 dark:hover:text-amber-300 transition-all duration-200"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 backdrop-blur hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-cyan-300 transition-all duration-200"
               >
                 <Mail className="w-4 h-4" />
                 Contact Me
@@ -352,22 +329,16 @@ export default function Hero() {
           className="relative mx-auto w-72 sm:w-80 lg:w-88"
           style={{ perspective: 1400 }}
         >
-          {/* Ambient glow behind the card */}
-          <div
-            className="absolute -inset-8 rounded-[2.5rem] bg-linear-to-br from-orange-500/25 via-amber-400/10 to-indigo-500/20 blur-3xl"
-            aria-hidden="true"
-          />
-
           <motion.div
             animate={{ y: [0, -12, 0] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
             onMouseMove={handleCardMouseMove}
             onMouseLeave={resetCard}
             style={{ rotateX: cardRotateX, rotateY: cardRotateY, transformStyle: 'preserve-3d' }}
-            className="hero-card-border relative rounded-[1.75rem] glass-panel shadow-2xl p-3"
+            className="relative rounded-[1.75rem] glass-panel shadow-2xl p-3 border border-zinc-900/10 dark:border-white/10"
           >
             {/* Portrait */}
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden" style={{ transform: 'translateZ(20px)' }}>
+            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/10" style={{ transform: 'translateZ(20px)' }}>
               <Image
                 src="/images/darshan-2.jpg"
                 alt="Darshan Giri Goswami — Full Stack MERN Developer"
@@ -377,16 +348,10 @@ export default function Hero() {
                 priority
               />
               {/* Bottom caption scrim */}
-              <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between">
-                <div>
-                  <p className="text-white font-semibold text-sm leading-tight">Darshan Giri Goswami</p>
-                  <p className="text-white/70 text-xs">Full Stack MERN Developer</p>
-                </div>
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-500 ring-2 ring-black/40" />
-                </span>
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-4">
+                <p className="text-white font-semibold text-sm leading-tight">Darshan Giri Goswami</p>
+                <p className="text-white/70 text-xs">Full Stack MERN Developer</p>
               </div>
             </div>
 
@@ -406,7 +371,7 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Floating tech badges orbiting the card */}
+          {/* Floating tech badges, spaced sparsely around the card */}
           {techBadges.map(({ label, Icon, className, duration, delay }) => (
             <motion.div
               key={label}
@@ -420,8 +385,8 @@ export default function Hero() {
                 transition={{ duration, delay, repeat: Infinity, ease: 'easeInOut' }}
                 className="flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full glass-panel shadow-lg text-xs font-semibold text-zinc-800 dark:text-zinc-100"
               >
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-orange-500/15">
-                  <Icon className="w-3.5 h-3.5 text-orange-500 dark:text-amber-400" />
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-blue-600/15">
+                  <Icon className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
                 </span>
                 {label}
               </motion.div>
@@ -438,7 +403,7 @@ export default function Hero() {
         onClick={() => scrollToSection('#about')}
         aria-label="Scroll to about"
         title="Scroll to About section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 transition-colors"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors"
       >
         <span className="text-xs font-medium tracking-wide uppercase">Scroll</span>
         <span className="w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2">

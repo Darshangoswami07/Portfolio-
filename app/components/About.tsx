@@ -6,6 +6,13 @@ import { Briefcase, GraduationCap, Code2, Zap, MapPin, BookOpen } from 'lucide-r
 import Image from 'next/image';
 import { useMouseGlow } from '../hooks/useMouseGlow';
 
+// TODO: replace these placeholder numbers with your real stats
+const stats = [
+  { label: 'Projects Completed', value: '10+' },
+  { label: 'Years Coding', value: '2+' },
+  { label: 'Technologies Used', value: '15+' },
+];
+
 const quickFacts = [
   {
     icon: Briefcase,
@@ -80,7 +87,7 @@ export default function About() {
             className="lg:col-span-2"
           >
             <div className="relative group">
-              <div className="absolute -inset-3 rounded-[1.75rem] bg-linear-to-br from-orange-500/20 via-amber-400/10 to-transparent blur-2xl opacity-70 group-hover:opacity-100 transition-opacity" />
+              <div className="absolute -inset-3 rounded-[1.75rem] bg-linear-to-br from-blue-500/20 via-cyan-400/10 to-transparent blur-2xl opacity-70 group-hover:opacity-100 transition-opacity" />
               <div className="relative aspect-square rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/10 shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]">
                 <Image
                   src="/images/darshan-1.jpg"
@@ -122,6 +129,18 @@ export default function About() {
                 learn modern tools and best practices to deliver reliable, production-ready solutions.
               </p>
             </div>
+
+            {/* Stat strip — placeholder numbers, edit freely */}
+            <div className="flex flex-wrap gap-x-10 gap-y-4 pt-2 border-t border-zinc-900/10 dark:border-white/10">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-2xl font-bold text-blue-600 dark:text-cyan-400">{stat.value}</p>
+                  <p className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
 
@@ -149,14 +168,14 @@ export default function About() {
                 className={`relative z-[1] shrink-0 p-2.5 rounded-xl ${
                   fact.accent
                     ? 'bg-green-500/10'
-                    : 'bg-orange-500/10'
+                    : 'bg-blue-500/10'
                 }`}
               >
                 <fact.icon
                   className={`w-5 h-5 ${
                     fact.accent
                       ? 'text-green-500'
-                      : 'text-orange-500 dark:text-amber-400'
+                      : 'text-blue-500 dark:text-cyan-400'
                   }`}
                 />
               </div>

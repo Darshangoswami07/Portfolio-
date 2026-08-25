@@ -20,7 +20,7 @@ const skillGroups: SkillGroup[] = [
   {
     category: 'Frontend',
     icon: Code2,
-    gradient: 'from-orange-500 to-orange-600',
+    gradient: 'from-blue-500 to-blue-600',
     items: [
       { name: 'React.js', level: 90 },
       { name: 'JavaScript (ES6+)', level: 90 },
@@ -33,7 +33,7 @@ const skillGroups: SkillGroup[] = [
   {
     category: 'Backend',
     icon: Server,
-    gradient: 'from-amber-500 to-orange-600',
+    gradient: 'from-cyan-500 to-blue-600',
     items: [
       { name: 'Node.js', level: 80 },
       { name: 'Express.js', level: 80 },
@@ -45,7 +45,7 @@ const skillGroups: SkillGroup[] = [
   {
     category: 'Database',
     icon: Database,
-    gradient: 'from-amber-400 to-amber-600',
+    gradient: 'from-cyan-400 to-cyan-600',
     items: [
       { name: 'MongoDB', level: 80 },
       { name: 'Mongoose ODM', level: 75 },
@@ -66,7 +66,7 @@ const skillGroups: SkillGroup[] = [
   {
     category: 'Tools',
     icon: Wrench,
-    gradient: 'from-orange-400 to-amber-500',
+    gradient: 'from-blue-400 to-cyan-500',
     items: [
       { name: 'Git & GitHub', level: 85 },
       { name: 'Redux Toolkit', level: 75 },

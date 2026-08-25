@@ -252,7 +252,7 @@ export default function CommandPalette() {
                       onClick={cmd.action}
                       className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors ${
                         isActive
-                          ? 'bg-orange-500/10 text-orange-600 dark:text-amber-400'
+                          ? 'bg-blue-500/10 text-blue-600 dark:text-cyan-400'
                           : 'text-zinc-700 dark:text-zinc-300'
                       }`}
                     >

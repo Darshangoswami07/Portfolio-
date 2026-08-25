@@ -55,9 +55,9 @@ export default function Resume() {
                   <motion.div
                     whileHover={{ rotate: 8, scale: 1.08 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-                    className="p-2.5 rounded-xl bg-orange-500/10 mr-3"
+                    className="p-2.5 rounded-xl bg-blue-500/10 mr-3"
                   >
-                    <FileText className="w-6 h-6 text-orange-500 dark:text-amber-400" />
+                    <FileText className="w-6 h-6 text-blue-500 dark:text-cyan-400" />
                   </motion.div>
                   <h3 className="text-xl font-semibold text-zinc-900 dark:text-white">
                     Darshan Giri Goswami — CV
@@ -85,7 +85,7 @@ export default function Resume() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.03, y: -1 }}
                   whileTap={{ scale: 0.97 }}
-                  className="flex items-center justify-center px-6 py-3 rounded-full font-semibold text-sm border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 hover:border-orange-400/60 hover:text-orange-600 dark:hover:text-amber-300 transition-colors duration-200"
+                  className="flex items-center justify-center px-6 py-3 rounded-full font-semibold text-sm border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-cyan-300 transition-colors duration-200"
                 >
                   <ExternalLink className="w-4 h-4 mr-2" />
                   Open in New Tab

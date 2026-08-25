@@ -64,7 +64,7 @@ export default function TechCloud() {
               }}
               whileHover={{ scale: 1.12, color: 'var(--accent)' }}
               transition={{ duration: 0.3 }}
-              className={`cursor-default text-zinc-500 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 transition-colors ${weightClasses[tech.weight]}`}
+              className={`cursor-default text-zinc-500 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors ${weightClasses[tech.weight]}`}
             >
               {tech.name}
             </motion.span>

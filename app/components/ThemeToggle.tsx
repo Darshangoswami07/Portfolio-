@@ -16,7 +16,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       whileTap={{ scale: 0.92 }}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`relative w-9 h-9 flex items-center justify-center rounded-full border border-zinc-900/[0.08] dark:border-white/10 bg-zinc-900/[0.02] dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-300 hover:text-orange-500 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${className}`}
+      className={`relative w-9 h-9 flex items-center justify-center rounded-full border border-zinc-900/[0.08] dark:border-white/10 bg-zinc-900/[0.02] dark:bg-white/[0.03] text-zinc-600 dark:text-zinc-300 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 ${className}`}
     >
       <AnimatePresence mode="wait" initial={false}>
         {isDark ? (

@@ -74,8 +74,8 @@ export default function AppointmentForm() {
         </h3>
         <p className="text-zinc-600 dark:text-zinc-400 mb-8">
           Thank you! I have received your request for a meeting on{' '}
-          <strong className="text-orange-600 dark:text-amber-400">{selectedDate}</strong> at{' '}
-          <strong className="text-orange-600 dark:text-amber-400">{selectedTime}</strong>.
+          <strong className="text-blue-600 dark:text-cyan-400">{selectedDate}</strong> at{' '}
+          <strong className="text-blue-600 dark:text-cyan-400">{selectedTime}</strong>.
           I will send a calendar invite shortly.
         </p>
         <button
@@ -108,7 +108,7 @@ export default function AppointmentForm() {
                 <input
                   id="fullName"
                   {...register('fullName')}
-                  className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-orange-500 dark:focus:border-orange-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
+                  className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
                   placeholder="John Doe"
                 />
                 {errors.fullName && <p className="text-red-500 text-xs mt-1.5">{errors.fullName.message}</p>}
@@ -120,7 +120,7 @@ export default function AppointmentForm() {
                   id="appointmentEmail"
                   {...register('email')}
                   type="email"
-                  className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-orange-500 dark:focus:border-orange-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
+                  className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
                   placeholder="john@example.com"
                 />
                 {errors.email && <p className="text-red-500 text-xs mt-1.5">{errors.email.message}</p>}
@@ -132,7 +132,7 @@ export default function AppointmentForm() {
               <input
                 id="companyName"
                 {...register('companyName')}
-                className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-orange-500 dark:focus:border-orange-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
+                className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
                 placeholder="Acme Inc."
               />
             </div>
@@ -142,7 +142,7 @@ export default function AppointmentForm() {
               <select
                 id="meetingType"
                 {...register('meetingType')}
-                className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-orange-500 dark:focus:border-orange-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
+                className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors"
               >
                 <option value="">Select an option</option>
                 <option value="Job Opportunity">Job Opportunity</option>
@@ -161,7 +161,7 @@ export default function AppointmentForm() {
                 id="appointmentMessage"
                 {...register('message')}
                 rows={4}
-                className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-orange-500 dark:focus:border-orange-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors resize-none"
+                className="w-full px-4 py-3 bg-surface-muted border border-zinc-900/10 dark:border-white/10 focus:border-blue-500 dark:focus:border-blue-500 rounded-xl outline-none text-zinc-900 dark:text-white transition-colors resize-none"
                 placeholder="Briefly describe what you'd like to discuss..."
               ></textarea>
               {errors.message && <p className="text-red-500 text-xs mt-1.5">{errors.message.message}</p>}

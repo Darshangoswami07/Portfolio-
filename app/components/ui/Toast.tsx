@@ -23,7 +23,7 @@ const variantMeta: Record<ToastVariant, { icon: typeof CheckCircle2; classes: st
   },
   info: {
     icon: Info,
-    classes: 'border-orange-500/30 text-orange-600 dark:text-amber-400',
+    classes: 'border-blue-500/30 text-blue-600 dark:text-cyan-400',
   },
 };
 

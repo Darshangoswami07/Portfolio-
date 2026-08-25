@@ -106,7 +106,7 @@ export default function GithubStats() {
               >
                 <div className="glow-spot" />
                 <div className="relative z-[1]">
-                  <stat.icon className="w-5 h-5 mx-auto mb-2 text-orange-500 dark:text-amber-400" />
+                  <stat.icon className="w-5 h-5 mx-auto mb-2 text-blue-500 dark:text-cyan-400" />
                   <p className="text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
                     {status === 'loading' ? (
                       <span className="inline-block w-10 h-6 rounded bg-zinc-900/10 dark:bg-white/10 animate-pulse" />
@@ -135,7 +135,7 @@ export default function GithubStats() {
                 href={`https://github.com/${GITHUB_USERNAME}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-orange-600 dark:text-amber-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-600 dark:text-cyan-400 hover:underline"
               >
                 <Github size={14} />
                 View Profile
@@ -161,7 +161,7 @@ export default function GithubStats() {
                   href={`https://github.com/${GITHUB_USERNAME}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-orange-600 dark:text-amber-400 hover:underline"
+                  className="text-blue-600 dark:text-cyan-400 hover:underline"
                 >
                   GitHub
                 </a>

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Link from 'next/link';
-import { Search } from 'lucide-react';
+import { Search, Github } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const navItems = [
@@ -15,6 +15,8 @@ const navItems = [
   { name: 'Resume', href: '#resume' },
   { name: 'Contact', href: '#contact' },
 ];
+
+const githubUrl = 'https://github.com/Darshangoswami07';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -89,7 +91,7 @@ export default function Navbar() {
     <>
       {/* Scroll progress bar */}
       <motion.div
-        className="fixed top-0 left-0 right-0 z-60 h-0.75 origin-left bg-linear-to-r from-orange-500 via-amber-400 to-orange-500"
+        className="fixed top-0 left-0 right-0 z-60 h-0.75 origin-left bg-linear-to-r from-blue-500 via-cyan-400 to-blue-500"
         style={{ scaleX: progressWidth }}
         aria-hidden="true"
       />
@@ -97,7 +99,7 @@ export default function Navbar() {
       {/* Skip link for keyboard users */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-70 focus:px-4 focus:py-2 focus:rounded-full focus:bg-orange-500 focus:text-white focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-70 focus:px-4 focus:py-2 focus:rounded-full focus:bg-blue-500 focus:text-white focus:text-sm focus:font-semibold"
       >
         Skip to content
       </a>
@@ -120,9 +122,9 @@ export default function Navbar() {
             <div className="flex items-center gap-3">
               <Link
                 href="/"
-                className="text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                className="text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-white rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
               >
-                Darshan<span className="text-orange-500">.</span>
+                Darshan<span className="text-blue-500">.</span>
               </Link>
               <span className="hidden lg:inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full text-[11px] font-semibold bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20">
                 <span className="relative flex h-1.5 w-1.5">
@@ -138,27 +140,40 @@ export default function Navbar() {
               {navItems.map((item) => {
                 const isActive = activeSection === item.href;
                 return (
-                  <button
-                    key={item.name}
-                    onClick={() => handleNavClick(item.href)}
-                    aria-current={isActive ? 'location' : undefined}
-                    className="group relative px-3.5 py-1.5 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        className="absolute inset-0 rounded-full bg-white dark:bg-white/10 shadow-sm"
-                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      />
+                  <div key={item.name} className="flex items-center">
+                    {item.name === 'Resume' && (
+                      <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="GitHub profile"
+                        title="GitHub"
+                        className="group relative p-2 mr-0.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+                      >
+                        <Github size={16} />
+                      </a>
                     )}
-                    <span
-                      className={`relative z-10 ${isActive ? 'text-zinc-900 dark:text-white' : ''}`}
+                    <button
+                      onClick={() => handleNavClick(item.href)}
+                      aria-current={isActive ? 'location' : undefined}
+                      className="group relative px-3.5 py-1.5 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
                     >
-                      {item.name}
-                    </span>
-                    {/* Animated underline on hover */}
-                    <span className="absolute left-3.5 right-3.5 -bottom-0.5 h-[2px] rounded-full bg-orange-500 scale-x-0 origin-center group-hover:scale-x-100 transition-transform duration-300" />
-                  </button>
+                      {isActive && (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          className="absolute inset-0 rounded-full bg-white dark:bg-white/10 shadow-sm"
+                          transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        />
+                      )}
+                      <span
+                        className={`relative z-10 ${isActive ? 'text-zinc-900 dark:text-white' : ''}`}
+                      >
+                        {item.name}
+                      </span>
+                      {/* Animated underline on hover */}
+                      <span className="absolute left-3.5 right-3.5 -bottom-0.5 h-[2px] rounded-full bg-blue-500 scale-x-0 origin-center group-hover:scale-x-100 transition-transform duration-300" />
+                    </button>
+                  </div>
                 );
               })}
             </div>
@@ -169,7 +184,7 @@ export default function Navbar() {
                 onClick={() => window.dispatchEvent(new Event('command-palette:toggle'))}
                 aria-label="Open command palette"
                 title="Command palette (Ctrl+K)"
-                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-900/[0.08] dark:border-white/10 bg-zinc-900/[0.02] dark:bg-white/[0.03] text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-900/[0.08] dark:border-white/10 bg-zinc-900/[0.02] dark:bg-white/[0.03] text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
               >
                 <Search size={13} />
                 <kbd className="text-[10px] font-semibold">Ctrl K</kbd>
@@ -180,7 +195,7 @@ export default function Navbar() {
               <div className="hidden md:block">
                 <button
                   onClick={() => handleNavClick('#contact')}
-                  className="btn-gradient px-4 py-2 rounded-full text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                  className="btn-gradient px-4 py-2 rounded-full text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
                 >
                   Let&apos;s talk
                 </button>
@@ -195,7 +210,7 @@ export default function Navbar() {
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 aria-expanded={isOpen}
                 aria-controls="mobile-nav-menu"
-                className="relative w-9 h-9 -mr-1.5 flex items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+                className="relative w-9 h-9 -mr-1.5 flex items-center justify-center rounded-lg text-zinc-700 dark:text-zinc-300 hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
               >
                 <span className="relative block w-5 h-4">
                   <motion.span
@@ -232,19 +247,32 @@ export default function Navbar() {
               {navItems.map((item) => {
                 const isActive = activeSection === item.href;
                 return (
-                  <button
-                    key={item.name}
-                    onClick={() => handleNavClick(item.href)}
-                    aria-current={isActive ? 'location' : undefined}
-                    tabIndex={isOpen ? 0 : -1}
-                    className={`block w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60 ${
-                      isActive
-                        ? 'text-orange-600 dark:text-amber-400 bg-orange-500/10'
-                        : 'text-zinc-700 dark:text-zinc-300 hover:text-orange-600 dark:hover:text-amber-400 hover:bg-zinc-900/5 dark:hover:bg-white/5'
-                    }`}
-                  >
-                    {item.name}
-                  </button>
+                  <div key={item.name}>
+                    {item.name === 'Resume' && (
+                      <a
+                        href={githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={isOpen ? 0 : -1}
+                        className="flex items-center gap-2 w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-zinc-900/5 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+                      >
+                        <Github size={15} />
+                        GitHub
+                      </a>
+                    )}
+                    <button
+                      onClick={() => handleNavClick(item.href)}
+                      aria-current={isActive ? 'location' : undefined}
+                      tabIndex={isOpen ? 0 : -1}
+                      className={`block w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60 ${
+                        isActive
+                          ? 'text-blue-600 dark:text-cyan-400 bg-blue-500/10'
+                          : 'text-zinc-700 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-zinc-900/5 dark:hover:bg-white/5'
+                      }`}
+                    >
+                      {item.name}
+                    </button>
+                  </div>
                 );
               })}
             </div>

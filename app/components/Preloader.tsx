@@ -54,11 +54,11 @@ export default function Preloader() {
             className="flex flex-col items-center gap-4"
           >
             <div className="relative w-14 h-14">
-              <div className="absolute inset-0 rounded-full border-2 border-orange-500/20" />
-              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-orange-500 animate-spin" />
+              <div className="absolute inset-0 rounded-full border-2 border-blue-500/20" />
+              <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-blue-500 animate-spin" />
             </div>
             <span className="text-sm font-semibold tracking-wide text-zinc-500 dark:text-zinc-400">
-              Darshan<span className="text-orange-500">.</span>
+              Darshan<span className="text-blue-500">.</span>
             </span>
           </motion.div>
         </motion.div>

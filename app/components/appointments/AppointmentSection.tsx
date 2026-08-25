@@ -29,7 +29,7 @@ export default function AppointmentSection() {
             viewport={{ once: true }}
             className="flex flex-col items-center"
           >
-            <div className="pill-badge mb-6 text-orange-600 dark:text-orange-400">
+            <div className="pill-badge mb-6 text-blue-600 dark:text-blue-400">
               <CalendarDays className="w-4 h-4" />
               <span>Available for Hire</span>
             </div>
@@ -52,7 +52,7 @@ export default function AppointmentSection() {
                   viewport={{ once: true }}
                   className="flex items-center gap-2 surface-card px-4 py-2"
                 >
-                  <type.icon className="w-4 h-4 text-orange-500" />
+                  <type.icon className="w-4 h-4 text-blue-500" />
                   <span className="text-sm font-medium text-zinc-700 dark:text-zinc-200">
                     {type.label}
                   </span>

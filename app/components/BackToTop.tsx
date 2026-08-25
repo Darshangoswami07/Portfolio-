@@ -34,7 +34,7 @@ export default function BackToTop() {
           transition={{ duration: 0.25 }}
           aria-label="Back to top"
           title="Back to top"
-          className="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full glass-panel shadow-lg flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:text-orange-500 dark:hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500/60"
+          className="fixed bottom-6 left-6 z-40 w-11 h-11 rounded-full glass-panel shadow-lg flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:text-blue-500 dark:hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
             <circle cx="22" cy="22" r="19.5" fill="none" stroke="currentColor" strokeOpacity="0.12" strokeWidth="2" />
@@ -44,7 +44,7 @@ export default function BackToTop() {
               r="19.5"
               fill="none"
               stroke="currentColor"
-              className="text-orange-500 dark:text-amber-400"
+              className="text-blue-500 dark:text-cyan-400"
               strokeWidth="2"
               strokeLinecap="round"
               pathLength={1}

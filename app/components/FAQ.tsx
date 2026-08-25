@@ -73,7 +73,7 @@ export default function FAQ() {
                   className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="flex items-center gap-3 text-sm sm:text-base font-medium text-zinc-900 dark:text-white">
-                    <HelpCircle className="w-4 h-4 text-orange-500 dark:text-amber-400 shrink-0" />
+                    <HelpCircle className="w-4 h-4 text-blue-500 dark:text-cyan-400 shrink-0" />
                     {faq.question}
                   </span>
                   <motion.span

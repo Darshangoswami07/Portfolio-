@@ -20,13 +20,13 @@ export default function Footer() {
       className="relative bg-zinc-950 text-white py-16 overflow-hidden"
     >
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-40" />
-      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-xl h-72 rounded-full bg-orange-500/10 blur-[100px]" />
+      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-xl h-72 rounded-full bg-blue-500/10 blur-[100px]" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
             <h3 className="text-lg font-semibold tracking-tight mb-3">
-              Darshan<span className="text-orange-500">.</span>
+              Darshan<span className="text-blue-500">.</span>
             </h3>
             <p className="text-zinc-400 text-sm leading-relaxed max-w-xs">
               Passionate Full Stack MERN Developer building scalable, user-focused web applications.
@@ -78,7 +78,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={link.name}
                     title={link.name}
-                    className="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-orange-500/40 hover:bg-orange-500/10 transition-colors duration-200"
+                    className="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-blue-500/40 hover:bg-blue-500/10 transition-colors duration-200"
                   >
                     <link.icon size={18} />
                   </Link>

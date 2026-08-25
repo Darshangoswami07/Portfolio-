@@ -9,13 +9,13 @@ import type { Project } from '../data/projects';
 const statusStyles: Record<Project['status'], string> = {
   Live: 'bg-green-500/10 text-green-600 dark:text-green-400',
   Completed: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  'In Progress': 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  'In Progress': 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
 };
 
 const statusDot: Record<Project['status'], string> = {
   Live: 'bg-green-500',
   Completed: 'bg-blue-500',
-  'In Progress': 'bg-amber-500',
+  'In Progress': 'bg-cyan-500',
 };
 
 interface CaseStudyModalProps {
@@ -61,7 +61,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
             className="surface-card w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-video w-full overflow-hidden bg-linear-to-br from-orange-500/20 via-amber-400/10 to-zinc-900/5 rounded-t-2xl">
+            <div className="relative aspect-video w-full overflow-hidden bg-linear-to-br from-blue-500/20 via-cyan-400/10 to-zinc-900/5 rounded-t-2xl">
               {project.image ? (
                 <Image
                   src={project.image}
@@ -72,7 +72,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <Sparkles className="w-10 h-10 text-orange-500/50 dark:text-amber-400/50" />
+                  <Sparkles className="w-10 h-10 text-blue-500/50 dark:text-cyan-400/50" />
                 </div>
               )}
 
@@ -108,7 +108,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                   {project.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 bg-orange-500/10 text-orange-600 dark:text-orange-300 rounded-full text-xs font-medium"
+                      className="px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full text-xs font-medium"
                     >
                       {tag}
                     </span>
@@ -123,7 +123,7 @@ export default function CaseStudyModal({ project, onClose }: CaseStudyModalProps
                 <ul className="space-y-2">
                   {project.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2 text-sm text-zinc-600 dark:text-zinc-400">
-                      <CheckCircle2 className="w-4 h-4 text-orange-500 dark:text-amber-400 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 text-blue-500 dark:text-cyan-400 mt-0.5 shrink-0" />
                       <span className="leading-snug">{feature}</span>
                     </li>
                   ))}

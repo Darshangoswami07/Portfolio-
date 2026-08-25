@@ -9,13 +9,13 @@ import type { Project } from '../data/projects';
 const statusStyles: Record<Project['status'], string> = {
   Live: 'bg-green-500/10 text-green-600 dark:text-green-400',
   Completed: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  'In Progress': 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  'In Progress': 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
 };
 
 const statusDot: Record<Project['status'], string> = {
   Live: 'bg-green-500',
   Completed: 'bg-blue-500',
-  'In Progress': 'bg-amber-500',
+  'In Progress': 'bg-cyan-500',
 };
 
 interface ProjectCardProps {
@@ -63,7 +63,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
         <div className="spotlight" />
 
         {/* Large cover image */}
-        <div className="relative aspect-video w-full overflow-hidden bg-linear-to-br from-orange-500/20 via-amber-400/10 to-zinc-900/5">
+        <div className="relative aspect-video w-full overflow-hidden bg-linear-to-br from-blue-500/20 via-cyan-400/10 to-zinc-900/5">
           {project.image ? (
             <Image
               src={project.image}
@@ -74,7 +74,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <Sparkles className="w-10 h-10 text-orange-500/50 dark:text-amber-400/50" />
+              <Sparkles className="w-10 h-10 text-blue-500/50 dark:text-cyan-400/50" />
             </div>
           )}
           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -88,7 +88,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
           </span>
 
           {project.featured && (
-            <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-zinc-900/80 text-orange-600 dark:text-amber-400 backdrop-blur-md">
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/90 dark:bg-zinc-900/80 text-blue-600 dark:text-cyan-400 backdrop-blur-md">
               <Sparkles className="w-3 h-3" />
               Featured
             </span>
@@ -108,7 +108,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
             {project.tags.slice(0, 5).map((tag) => (
               <span
                 key={tag}
-                className="px-2.5 py-1 bg-orange-500/10 text-orange-600 dark:text-orange-300 rounded-full text-xs font-medium"
+                className="px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full text-xs font-medium"
               >
                 {tag}
               </span>
@@ -124,7 +124,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
           <ul className="space-y-1.5 mb-5">
             {project.features.slice(0, 3).map((feature) => (
               <li key={feature} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-                <CheckCircle2 className="w-3.5 h-3.5 text-orange-500 dark:text-amber-400 mt-0.5 shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 dark:text-cyan-400 mt-0.5 shrink-0" />
                 <span className="leading-snug">{feature}</span>
               </li>
             ))}
@@ -137,7 +137,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
               >
                 <Github size={16} />
                 <span>GitHub</span>
@@ -148,7 +148,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 transition-colors"
+                className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
               >
                 <ExternalLink size={16} />
                 <span>Live Demo</span>
@@ -156,7 +156,7 @@ export default function ProjectCard({ project, index, onOpenCaseStudy }: Project
             )}
             <button
               onClick={() => onOpenCaseStudy(project)}
-              className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
             >
               <FileText size={16} />
               <span>Case Study</span>

@@ -194,14 +194,14 @@ export default function Contact() {
                   whileHover={{ y: -2 }}
                   className="glass-panel glow-border relative flex items-center gap-4 p-4 rounded-2xl"
                 >
-                  <div className="p-3 bg-orange-500/10 rounded-xl shrink-0">
-                    <info.icon className="w-5 h-5 text-orange-500 dark:text-amber-400" />
+                  <div className="p-3 bg-blue-500/10 rounded-xl shrink-0">
+                    <info.icon className="w-5 h-5 text-blue-500 dark:text-cyan-400" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{info.label}</p>
                     <a
                       href={info.href}
-                      className="text-sm font-medium text-zinc-900 dark:text-white hover:text-orange-500 dark:hover:text-amber-400 transition-colors break-words"
+                      className="text-sm font-medium text-zinc-900 dark:text-white hover:text-blue-500 dark:hover:text-cyan-400 transition-colors break-words"
                     >
                       {info.value}
                     </a>
@@ -212,7 +212,7 @@ export default function Contact() {
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
                       title="Copy email address"
-                      className="shrink-0 w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-900/[0.08] dark:border-white/[0.08] text-zinc-500 dark:text-zinc-400 hover:text-orange-500 dark:hover:text-amber-400 hover:border-orange-500/40 transition-colors"
+                      className="shrink-0 w-9 h-9 flex items-center justify-center rounded-lg border border-zinc-900/[0.08] dark:border-white/[0.08] text-zinc-500 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 hover:border-blue-500/40 transition-colors"
                     >
                       <AnimatePresence mode="wait" initial={false}>
                         {copied ? (
@@ -262,7 +262,7 @@ export default function Contact() {
                     viewport={{ once: true }}
                     whileHover={{ y: -3, scale: 1.06 }}
                     whileTap={{ scale: 0.95 }}
-                    className="w-11 h-11 flex items-center justify-center rounded-full glass-panel text-zinc-600 dark:text-zinc-300 hover:text-orange-500 dark:hover:text-amber-400 hover:border-orange-500/40 transition-colors shadow-lg"
+                    className="w-11 h-11 flex items-center justify-center rounded-full glass-panel text-zinc-600 dark:text-zinc-300 hover:text-blue-500 dark:hover:text-cyan-400 hover:border-blue-500/40 transition-colors shadow-lg"
                   >
                     <link.icon size={18} />
                   </motion.a>
@@ -296,7 +296,7 @@ export default function Contact() {
                 className={`w-full px-4 py-3 rounded-xl bg-surface-muted text-zinc-900 dark:text-white outline-none transition-colors border focus:ring-2 ${
                   errors.name
                     ? 'border-red-500/60 focus:ring-red-500/30'
-                    : 'border-zinc-900/10 dark:border-white/10 focus:ring-orange-500/40 focus:border-orange-500'
+                    : 'border-zinc-900/10 dark:border-white/10 focus:ring-blue-500/40 focus:border-blue-500'
                 }`}
                 placeholder="Your Name"
               />
@@ -331,7 +331,7 @@ export default function Contact() {
                 className={`w-full px-4 py-3 rounded-xl bg-surface-muted text-zinc-900 dark:text-white outline-none transition-colors border focus:ring-2 ${
                   errors.email
                     ? 'border-red-500/60 focus:ring-red-500/30'
-                    : 'border-zinc-900/10 dark:border-white/10 focus:ring-orange-500/40 focus:border-orange-500'
+                    : 'border-zinc-900/10 dark:border-white/10 focus:ring-blue-500/40 focus:border-blue-500'
                 }`}
                 placeholder="your.email@example.com"
               />
@@ -366,7 +366,7 @@ export default function Contact() {
                 className={`w-full px-4 py-3 rounded-xl bg-surface-muted text-zinc-900 dark:text-white outline-none transition-colors resize-none border focus:ring-2 ${
                   errors.message
                     ? 'border-red-500/60 focus:ring-red-500/30'
-                    : 'border-zinc-900/10 dark:border-white/10 focus:ring-orange-500/40 focus:border-orange-500'
+                    : 'border-zinc-900/10 dark:border-white/10 focus:ring-blue-500/40 focus:border-blue-500'
                 }`}
                 placeholder="Tell me about your project..."
               />

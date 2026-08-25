@@ -70,7 +70,7 @@ export default function Projects() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search projects, tech, keywords..."
-              className="w-full pl-10 pr-9 py-2.5 rounded-full text-sm surface-card bg-transparent border border-zinc-900/[0.08] dark:border-white/[0.08] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-orange-500/40 transition-shadow"
+              className="w-full pl-10 pr-9 py-2.5 rounded-full text-sm surface-card bg-transparent border border-zinc-900/[0.08] dark:border-white/[0.08] text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500/40 transition-shadow"
             />
             {query && (
               <button
@@ -90,8 +90,8 @@ export default function Projects() {
                 onClick={() => setActiveFilter(filter)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                   activeFilter === filter
-                    ? 'bg-orange-500 border-orange-500 text-white'
-                    : 'border-zinc-900/[0.08] dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:border-orange-500/50 hover:text-orange-600 dark:hover:text-amber-400'
+                    ? 'bg-blue-500 border-blue-500 text-white'
+                    : 'border-zinc-900/[0.08] dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-cyan-400'
                 }`}
               >
                 {filter}
@@ -136,7 +136,7 @@ export default function Projects() {
                   setQuery('');
                   setActiveFilter('All');
                 }}
-                className="mt-3 text-sm font-medium text-orange-600 dark:text-amber-400 hover:underline"
+                className="mt-3 text-sm font-medium text-blue-600 dark:text-cyan-400 hover:underline"
               >
                 Clear filters
               </button>

@@ -60,7 +60,7 @@ export async function POST(request: Request) {
 
     const htmlMessage = `
       <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden;">
-        <div style="background: #f97316; padding: 30px 24px;">
+        <div style="background: #2563eb; padding: 30px 24px;">
           <h2 style="color: white; margin: 0; font-size: 24px;">New Meeting Request</h2>
           <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0;">From your portfolio booking system</p>
         </div>
@@ -74,7 +74,7 @@ export async function POST(request: Request) {
             <tr><td style="padding: 8px 0; color: #6b7280;">Time</td><td style="padding: 8px 0; font-weight: 600; color: #111827;">${safeTime}</td></tr>
             <tr><td style="padding: 8px 0; color: #6b7280;">Timezone</td><td style="padding: 8px 0; color: #111827;">${safeTimezone}</td></tr>
           </table>
-          <div style="margin-top: 20px; padding: 16px; background: #f9fafb; border-radius: 8px; border-left: 3px solid #f97316;">
+          <div style="margin-top: 20px; padding: 16px; background: #f9fafb; border-radius: 8px; border-left: 3px solid #2563eb;">
             <p style="margin: 0 0 6px; font-weight: 600; color: #374151;">Message:</p>
             <p style="margin: 0; color: #4b5563; line-height: 1.6;">${safeMessage}</p>
           </div>

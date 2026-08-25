@@ -45,8 +45,8 @@ export default function TimeSlotPicker({ selectedTime, onSelectTime }: TimeSlotP
               onClick={() => onSelectTime(time)}
               className={`py-2.5 px-3 rounded-xl text-sm font-medium transition-all duration-200 border ${
                 isSelected
-                  ? 'border-orange-500 bg-orange-500/10 text-orange-600 dark:text-orange-400'
-                  : 'border-zinc-900/10 dark:border-white/10 text-zinc-600 dark:text-zinc-300 bg-surface-muted hover:border-orange-300 dark:hover:border-orange-500/50'
+                  ? 'border-blue-500 bg-blue-500/10 text-blue-600 dark:text-blue-400'
+                  : 'border-zinc-900/10 dark:border-white/10 text-zinc-600 dark:text-zinc-300 bg-surface-muted hover:border-blue-300 dark:hover:border-blue-500/50'
               }`}
             >
               {time}
