@@ -1,12 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { LockKeyhole } from 'lucide-react';
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -23,8 +21,11 @@ export default function AdminLoginPage() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? 'Login failed.');
-      router.replace('/admin');
-      router.refresh();
+
+      // Return to the Resume card when login was opened from there.
+      const next = new URLSearchParams(window.location.search).get('next');
+      const destination = next && next.startsWith('/') && !next.startsWith('//') ? next : '/admin';
+      window.location.assign(destination);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed.');
       setSubmitting(false);

@@ -9,7 +9,7 @@ A responsive portfolio built with **Next.js 15 (App Router)**, **React 19**, **T
 - Short hero with Projects / CV / Contact actions
 - About, Experience, Education, Certifications & Training, Skills and Projects sections
 - Project cards with problem, contribution, tech stack and verified links
-- Private `/admin` CV manager: login, upload, replace, preview and confirmed removal
+- Private `/admin` CV manager plus inline Admin controls in the Resume card (login, upload, replace, preview, confirmed removal, logout)
 - Public View / Download CV buttons that always use the latest stored PDF, with "Last updated"
 - AI assistant, appointment form, contact links
 - SEO metadata, Open Graph / Twitter previews, sitemap and robots
@@ -47,6 +47,16 @@ Add these in **Vercel → Project → Settings → Environment Variables** (and 
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob store read/write token; files are stored there persistently |
 | `NEXT_PUBLIC_SITE_URL` | Public site URL for canonical URLs, sitemap and social previews |
 
+### Creating your admin password
+
+`ADMIN_PASSWORD` is the single password for `/admin/login` (and the **Admin login** link in the Resume card). Choose a long, unique password from a password manager, or generate one in PowerShell:
+
+```powershell
+[Convert]::ToBase64String((1..24 | ForEach-Object { Get-Random -Max 256 }) -as [byte[]])
+```
+
+Generate `ADMIN_SESSION_SECRET` separately in the same way (it must be at least 16 characters). Store both only in `.env.local` and in Vercel — never commit them; `.env*` is gitignored.
+
 ### Optional existing services
 
 | Variable | Purpose |
@@ -62,9 +72,18 @@ Add these in **Vercel → Project → Settings → Environment Variables** (and 
 2. Create a Vercel Blob store and add `BLOB_READ_WRITE_TOKEN` to the project environment variables.
 3. Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (also in Vercel).
 4. Set `NEXT_PUBLIC_SITE_URL` to the deployed URL, then redeploy.
-5. Visit `/admin/login`, sign in and upload a PDF. Public View / Download buttons appear as soon as the file is stored.
+5. Open the **Admin login** link in the Resume card (or `/admin/login`), sign in and upload a PDF there. Public View / Download buttons appear as soon as the file is stored.
 
-Server-side rules: mutations require a valid signed session cookie; only `application/pdf` files up to 5 MB are accepted and the PDF signature is checked. Passwords and tokens are never sent to the browser.
+Server-side rules: mutations require a valid signed session cookie; only `application/pdf` files up to 4 MB are accepted and the PDF signature is checked. Passwords and tokens are never sent to the browser.
+
+## Troubleshooting
+
+If you see `routesManifest.dataRoutes is not iterable`, `Cannot find module for page: /_document` or `ENOENT ... _buildManifest.js.tmp.*`, a dev server and a production build have both written to `.next`. Stop every Next process, clear the cache and run just one mode:
+
+```powershell
+Remove-Item -Recurse -Force .next
+npm run dev          # or: npm run build; npm start
+```
 
 ## Notes
 

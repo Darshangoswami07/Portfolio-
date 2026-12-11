@@ -2,7 +2,7 @@ import { del, list, put } from '@vercel/blob';
 
 const CV_PATHNAME = 'cv/darshan-goswami-cv.pdf';
 const DOWNLOAD_FILENAME = 'Darshan_Goswami_CV.pdf';
-export const MAX_CV_BYTES = 5 * 1024 * 1024;
+export const MAX_CV_BYTES = 4 * 1024 * 1024;
 
 export interface CvInfo {
   exists: boolean;
@@ -26,11 +26,11 @@ function blobToken(): string {
   return token;
 }
 
-/** Server-side validation: PDF signature and a 5 MB ceiling. */
+/** Server-side validation: PDF signature and a 4 MB ceiling. */
 export function validateCvFile(file: File): string | null {
   if (file.type !== 'application/pdf') return 'Only PDF files are accepted.';
   if (file.size === 0) return 'The uploaded file is empty.';
-  if (file.size > MAX_CV_BYTES) return 'The file must be 5 MB or smaller.';
+  if (file.size > MAX_CV_BYTES) return 'The file must be 4 MB or smaller.';
   return null;
 }
 

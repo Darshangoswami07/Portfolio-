@@ -119,7 +119,7 @@ export default function AdminDashboard({ initialCv }: { initialCv: CvInfo }) {
             {cv.exists ? 'Replace CV' : 'Upload CV'}
           </h2>
           <p className="text-sm text-zinc-500 dark:text-zinc-400 mb-6">
-            PDF only · maximum 5 MB. Uploading replaces the current file.
+            PDF only · maximum 4 MB. Uploading replaces the current file.
           </p>
 
           <form onSubmit={upload} className="flex flex-col gap-4 sm:flex-row sm:items-end">
