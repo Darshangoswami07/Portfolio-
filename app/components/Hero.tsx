@@ -1,421 +1,147 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
-import { motion, useMotionValue, useMotionTemplate, useSpring, useTransform } from 'framer-motion';
-import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import {
-  Download,
-  Rocket,
-  Mail,
-  MessageCircle,
-  Code2,
-  Server,
-  Database,
-  Boxes,
-  FileCode2,
-  Palette,
-  Braces,
-  Terminal,
-  Cpu,
-  ArrowRight,
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Download, Mail, Rocket } from 'lucide-react';
+import { site } from '../data/site';
 
 const AiAssistant = dynamic(
   () => import('@/app/components/ai-section/AiAssistant').then((mod) => mod.AiAssistant),
   { ssr: false }
 );
 
-const primaryRole = 'Full Stack Software Developer';
-
-const COLORS = ['#38bdf8', '#0ea5e9', '#06b6d4', '#818cf8'];
-
-const resumePath = '/resume/Darshan_Giri_Goswami_CV.pdf';
-
-const nameWords = ['Darshan', 'Giri', 'Goswami'];
-
-const floatingIcons = [
-  { Icon: Code2, className: 'top-[16%] left-[6%]', duration: 7, delay: 0 },
-  { Icon: Database, className: 'top-[24%] right-[9%]', duration: 8, delay: 1.2 },
-  { Icon: Braces, className: 'bottom-[30%] left-[4%]', duration: 6.5, delay: 0.6 },
-  { Icon: Terminal, className: 'bottom-[20%] right-[7%]', duration: 7.5, delay: 1.8 },
-  { Icon: Cpu, className: 'top-[50%] left-[2%]', duration: 9, delay: 2.4 },
-  { Icon: Boxes, className: 'top-[54%] right-[3%]', duration: 8.5, delay: 0.3 },
-];
-
-const techBadges = [
-  { label: 'React', Icon: Code2, className: 'top-2 -left-20 sm:-left-24', duration: 5, delay: 0 },
-  { label: 'Node.js', Icon: Server, className: 'top-1/3 -right-16 sm:-right-24', duration: 6, delay: 0.4 },
-  { label: 'MongoDB', Icon: Database, className: 'bottom-1/3 -left-16 sm:-left-24', duration: 5.5, delay: 0.8 },
-  { label: 'TypeScript', Icon: FileCode2, className: 'bottom-2 -right-20 sm:-right-24', duration: 6.5, delay: 1.2 },
-  { label: 'Tailwind', Icon: Palette, className: '-bottom-12 left-1/4', duration: 5.2, delay: 1.6 },
-];
-
-function makeParticles() {
-  return Array.from({ length: 14 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 3 + 1.5,
-    duration: Math.random() * 14 + 10,
-    delay: Math.random() * -20,
-    driftX: (Math.random() - 0.5) * 30,
-    driftY: (Math.random() - 0.5) * 30,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
-  }));
-}
-
-const nameContainerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
-  },
-};
-
-const nameWordVariants = {
-  hidden: { opacity: 0, y: 28, filter: 'blur(8px)' },
-  visible: {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)',
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
-
-/** Small mouse-follow "magnetic" wrapper — nudges its child toward the cursor within a small radius. */
-function Magnetic({ children, strength = 0.35 }: { children: React.ReactNode; strength?: number }) {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const springX = useSpring(x, { stiffness: 300, damping: 20, mass: 0.5 });
-  const springY = useSpring(y, { stiffness: 300, damping: 20, mass: 0.5 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - rect.left - rect.width / 2) * strength);
-    y.set((e.clientY - rect.top - rect.height / 2) * strength);
-  };
-
-  const reset = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return (
-    <motion.div
-      onMouseMove={handleMouseMove}
-      onMouseLeave={reset}
-      style={{ x: springX, y: springY }}
-      className="inline-block"
-    >
-      {children}
-    </motion.div>
-  );
+interface CvInfo {
+  exists: boolean;
+  url: string | null;
+  filename: string | null;
+  updatedAt: string | null;
 }
 
 export default function Hero() {
   const [isAiSectionOpen, setIsAiSectionOpen] = useState(false);
-  const [particles, setParticles] = useState<ReturnType<typeof makeParticles>>([]);
+  const [cv, setCv] = useState<CvInfo | null>(null);
   const buttonsRef = useRef<HTMLDivElement>(null);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(640px circle at ${mouseX}px ${mouseY}px, rgba(37, 99, 235, 0.14), transparent 75%)`;
-
-  // Card tilt, driven by pointer position relative to the card itself
-  const cardX = useMotionValue(0.5);
-  const cardY = useMotionValue(0.5);
-  const cardRotateX = useSpring(useTransform(cardY, [0, 1], [7, -7]), { stiffness: 250, damping: 22 });
-  const cardRotateY = useSpring(useTransform(cardX, [0, 1], [-7, 7]), { stiffness: 250, damping: 22 });
+  useEffect(() => {
+    let mounted = true;
+    fetch('/api/cv', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: CvInfo | null) => {
+        if (mounted) setCv(data);
+      })
+      .catch(() => {});
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
-    setParticles(makeParticles());
+    const toggle = () => setIsAiSectionOpen((open) => !open);
+    window.addEventListener('ai-assistant:toggle', toggle);
+    return () => window.removeEventListener('ai-assistant:toggle', toggle);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
-    const element = document.querySelector(sectionId);
-    element?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set(e.clientX - rect.left);
-    mouseY.set(e.clientY - rect.top);
-  };
-
-  const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    cardX.set((e.clientX - rect.left) / rect.width);
-    cardY.set((e.clientY - rect.top) / rect.height);
-  };
-
-  const resetCard = () => {
-    cardX.set(0.5);
-    cardY.set(0.5);
+    document.querySelector(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
     <section
       id="home"
-      onMouseMove={handleMouseMove}
-      className="min-h-screen flex items-center relative px-4 sm:px-6 lg:px-8 pt-32 pb-24 overflow-hidden"
+      className="relative flex items-center overflow-hidden px-4 pt-32 pb-20 sm:px-6 lg:px-8 sm:pt-40 sm:pb-24"
     >
-      {/* Layered premium background: mesh gradient + fine grid + noise + mouse spotlight + particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-        <div className="hero-mesh absolute inset-0" />
-        <div className="hero-line-grid absolute inset-0" />
-        <div className="hero-noise absolute inset-0" />
-        <motion.div className="absolute inset-0" style={{ background: spotlight }} />
-        {particles.map((p) => (
-          <motion.div
-            key={p.id}
-            className="absolute rounded-full"
-            style={{
-              left: `${p.x}%`,
-              top: `${p.y}%`,
-              width: p.size,
-              height: p.size,
-              backgroundColor: p.color,
-              boxShadow: `0 0 ${p.size * 3}px ${p.size}px ${p.color}`,
-              opacity: 0.6,
-            }}
-            animate={{
-              x: [0, p.driftX, 0, -p.driftX, 0],
-              y: [0, p.driftY, -p.driftY, p.driftY * 0.5, 0],
-              opacity: [0.6, 0.9, 0.4, 0.8, 0.6],
-            }}
-            transition={{
-              duration: p.duration,
-              delay: p.delay,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          />
-        ))}
+      <div className="hero-mesh absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div className="hero-line-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div className="hero-noise absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px] pointer-events-none"
+        aria-hidden="true"
+      />
 
-        {/* Floating decorative tech icons */}
-        {floatingIcons.map(({ Icon, className, duration, delay }, i) => (
-          <motion.div
-            key={i}
-            className={`hidden sm:flex absolute ${className} w-11 h-11 items-center justify-center rounded-2xl glass-panel shadow-lg`}
-            animate={{ y: [0, -16, 0], rotate: [0, 6, -6, 0] }}
-            transition={{ duration, delay, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <Icon className="w-5 h-5 text-blue-600/70 dark:text-cyan-400/70" />
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-16 lg:gap-12 items-center">
-        {/* Left column: introduction */}
-        <div className="text-center lg:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="pill-badge mx-auto lg:mx-0 mb-7"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-            </span>
-            Available for new opportunities
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-sm font-semibold tracking-[0.2em] uppercase text-blue-600 dark:text-cyan-400 mb-4"
-          >
-            Hi, I&apos;m
-          </motion.p>
-
-          <motion.h1
-            variants={nameContainerVariants}
-            initial="hidden"
-            animate="visible"
-            className="hero-headline text-6xl sm:text-7xl lg:text-[5.5rem] font-bold text-zinc-900 dark:text-white mb-6 flex flex-wrap justify-center lg:justify-start gap-x-5"
-          >
-            {nameWords.map((word, i) => (
-              <motion.span
-                key={word}
-                variants={nameWordVariants}
-                className={i === nameWords.length - 1 ? 'text-blue-600 dark:text-blue-400' : ''}
-              >
-                {word}
-              </motion.span>
-            ))}
-          </motion.h1>
-
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="inline-flex items-center gap-2 pill-badge text-blue-600 dark:text-cyan-400 mb-7"
-          >
-            <Terminal className="w-3.5 h-3.5" />
-            <span>{primaryRole}</span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.9 }}
-            className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-11 max-w-xl mx-auto lg:mx-0 leading-relaxed tracking-[-0.01em]"
-          >
-            Passionate Full Stack Software Developer skilled in React.js, Node.js, Express.js, MongoDB,
-            Python, FastAPI, and React Native. I build clean, scalable, user-first products across web and mobile, from idea to deployment.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.1 }}
-            className="flex flex-wrap gap-4 justify-center lg:justify-start"
-            ref={buttonsRef}
-          >
-            <Magnetic>
-              <a
-                href={resumePath}
-                download="Darshan_Giri_Goswami_CV.pdf"
-                className="btn-gradient group inline-flex items-center gap-2 px-7 py-3.5 text-white rounded-full font-semibold text-sm sm:text-base"
-              >
-                <Download className="w-4 h-4" />
-                Download Resume
-              </a>
-            </Magnetic>
-            <Magnetic strength={0.25}>
-              <button
-                onClick={() => scrollToSection('#projects')}
-                className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/[0.04] backdrop-blur-md border border-zinc-900/10 dark:border-white/10 overflow-hidden transition-colors duration-300 hover:border-transparent"
-              >
-                <span
-                  className="absolute inset-0 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
-                  style={{ background: 'conic-gradient(from 0deg, #2563eb, #06b6d4, #0ea5e9, #2563eb)' }}
-                  aria-hidden="true"
-                />
-                <span className="absolute inset-[1.5px] rounded-full bg-white dark:bg-zinc-950 -z-10 group-hover:bg-white/90 dark:group-hover:bg-zinc-950/90 transition-colors" aria-hidden="true" />
-                <Rocket className="w-4 h-4" />
-                View Projects
-                <ArrowRight className="w-3.5 h-3.5 -ml-1 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-              </button>
-            </Magnetic>
-            <Magnetic strength={0.25}>
-              <button
-                onClick={() => scrollToSection('#contact')}
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 backdrop-blur hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-cyan-300 transition-all duration-200"
-              >
-                <Mail className="w-4 h-4" />
-                Contact Me
-              </button>
-            </Magnetic>
-            <Magnetic strength={0.25}>
-              <button
-                onClick={() => setIsAiSectionOpen(!isAiSectionOpen)}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full font-semibold text-sm text-white bg-linear-to-r from-indigo-600 to-violet-600 shadow-[0_8px_24px_-8px_rgba(99,102,241,0.55)] hover:shadow-[0_12px_32px_-8px_rgba(99,102,241,0.65)] transition-shadow duration-200"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Chat with AI
-              </button>
-            </Magnetic>
-          </motion.div>
-        </div>
-
-        {/* Right column: premium developer card */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.92, y: 20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-72 sm:w-80 lg:w-88"
-          style={{ perspective: 1400 }}
+      <div className="relative z-10 mx-auto w-full max-w-4xl text-center">
+        <motion.p
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="pill-badge mx-auto mb-6 inline-flex text-blue-600 dark:text-cyan-400"
         >
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-            onMouseMove={handleCardMouseMove}
-            onMouseLeave={resetCard}
-            style={{ rotateX: cardRotateX, rotateY: cardRotateY, transformStyle: 'preserve-3d' }}
-            className="relative rounded-[1.75rem] glass-panel shadow-2xl p-3 border border-zinc-900/10 dark:border-white/10"
+          {site.title}
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="hero-headline text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white"
+        >
+          {site.name}
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed"
+        >
+          Full Stack MERN Developer with hands-on experience building scalable web applications,
+          REST APIs, authentication systems and responsive interfaces.
+        </motion.p>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-3 text-sm text-zinc-500 dark:text-zinc-500"
+        >
+          {site.location}
+        </motion.p>
+
+        <motion.div
+          ref={buttonsRef}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3"
+        >
+          <button
+            type="button"
+            onClick={() => scrollToSection('#projects')}
+            className="btn-gradient group inline-flex items-center gap-2 px-6 py-3 text-white rounded-full font-semibold text-sm sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
           >
-            {/* Portrait */}
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-zinc-900/10 dark:border-white/10" style={{ transform: 'translateZ(20px)' }}>
-              <Image
-                src="/images/darshan-2.jpg"
-                alt="Darshan Giri Goswami — Full Stack Software Developer"
-                fill
-                sizes="(min-width: 1024px) 22rem, (min-width: 640px) 20rem, 18rem"
-                className="object-cover"
-                priority
-              />
-              {/* Bottom caption scrim */}
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-black/75 via-black/25 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4">
-                <p className="text-white font-semibold text-sm leading-tight">Darshan Giri Goswami</p>
-                <p className="text-white/70 text-xs">Full Stack Software Developer</p>
-              </div>
-            </div>
+            <Rocket className="w-4 h-4" />
+            Projects
+            <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+          </button>
 
-            {/* "Open to hire" badge overlapping the top-right corner */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8, y: -8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 1.3 }}
-              className="absolute -top-3 -right-3 pill-badge glass-panel shadow-lg whitespace-nowrap"
-              style={{ transform: 'translateZ(40px)' }}
+          {cv?.exists && (
+            <a
+              href="/api/cv/view"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm sm:text-base border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 backdrop-blur hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
             >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
-              </span>
-              Open to hire
-            </motion.div>
-          </motion.div>
+              <Download className="w-4 h-4" />
+              CV
+            </a>
+          )}
 
-          {/* Floating tech badges, spaced sparsely around the card */}
-          {techBadges.map(({ label, Icon, className, duration, delay }) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 1 + delay * 0.3 }}
-              className={`absolute ${className} hidden sm:block`}
-            >
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration, delay, repeat: Infinity, ease: 'easeInOut' }}
-                className="flex items-center gap-1.5 pl-2 pr-3 py-1.5 rounded-full glass-panel shadow-lg text-xs font-semibold text-zinc-800 dark:text-zinc-100"
-              >
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-blue-600/15">
-                  <Icon className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
-                </span>
-                {label}
-              </motion.div>
-            </motion.div>
-          ))}
+          <button
+            type="button"
+            onClick={() => scrollToSection('#contact')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm sm:text-base border border-zinc-900/10 dark:border-white/15 text-zinc-800 dark:text-zinc-100 bg-white/60 dark:bg-white/5 backdrop-blur hover:border-blue-400/60 hover:text-blue-600 dark:hover:text-cyan-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+          >
+            <Mail className="w-4 h-4" />
+            Contact
+          </button>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <motion.button
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 1.6 }}
-        onClick={() => scrollToSection('#about')}
-        aria-label="Scroll to about"
-        title="Scroll to About section"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-cyan-400 transition-colors"
-      >
-        <span className="text-xs font-medium tracking-wide uppercase">Scroll</span>
-        <span className="w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2">
-          <motion.span
-            className="w-1 h-2 rounded-full bg-current"
-            animate={{ y: [0, 12, 0], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-          />
-        </span>
-      </motion.button>
-
-      <AiAssistant isOpen={isAiSectionOpen} anchorRef={buttonsRef} onClose={() => setIsAiSectionOpen(false)} />
+      <AiAssistant
+        isOpen={isAiSectionOpen}
+        anchorRef={buttonsRef}
+        onClose={() => setIsAiSectionOpen(false)}
+      />
     </section>
   );
 }

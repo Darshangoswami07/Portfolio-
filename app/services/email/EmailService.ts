@@ -85,7 +85,7 @@ export class EmailService implements IEmailService {
     for (let attempt = 1; attempt <= MAX_SEND_ATTEMPTS; attempt += 1) {
       try {
         const info = await transporter.sendMail({
-          from: `"Darshan Giri Goswami Portfolio" <${user}>`,
+          from: `"Darshan Goswami Portfolio" <${user}>`,
           to,
           subject,
           html,

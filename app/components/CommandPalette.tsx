@@ -20,6 +20,7 @@ import {
   CornerDownLeft,
 } from 'lucide-react';
 import { useTheme } from '../hooks/useTheme';
+import { site } from '../data/site';
 
 interface Command {
   id: string;
@@ -30,7 +31,7 @@ interface Command {
   action: () => void;
 }
 
-const EMAIL = 'darshangirigoswami07@gmail.com';
+const EMAIL = site.email;
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -83,12 +84,7 @@ export default function CommandPalette() {
         icon: Download,
         keywords: 'cv download pdf',
         action: () => {
-          const link = document.createElement('a');
-          link.href = '/resume/Darshan_Giri_Goswami_CV.pdf';
-          link.download = 'Darshan_Giri_Goswami_CV.pdf';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
+          window.location.href = '/api/cv/download';
           close();
         },
       },
@@ -110,7 +106,7 @@ export default function CommandPalette() {
         icon: Github,
         keywords: 'code repos',
         action: () => {
-          window.open('https://github.com/Darshangoswami07', '_blank', 'noopener,noreferrer');
+          window.open(site.github, '_blank', 'noopener,noreferrer');
           close();
         },
       },
@@ -120,7 +116,7 @@ export default function CommandPalette() {
         group: 'Links',
         icon: Linkedin,
         action: () => {
-          window.open('https://www.linkedin.com/in/darshan-goswami-b09137222/', '_blank', 'noopener,noreferrer');
+          window.open(site.linkedin, '_blank', 'noopener,noreferrer');
           close();
         },
       },

@@ -14,8 +14,9 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useToast, Toaster } from './ui/Toast';
+import { site } from '../data/site';
 
-const EMAIL = 'darshangirigoswami07@gmail.com';
+const EMAIL = site.email;
 const PHONE_DISPLAY = '+91 8865928963';
 const PHONE_TEL = '+918865928963';
 
@@ -37,15 +38,15 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Location',
-    value: 'Bageshwar, Uttarakhand, India',
-    href: '#',
+    value: site.location,
+    href: undefined,
     copyable: false,
   },
 ];
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, url: 'https://github.com/Darshangoswami07' },
-  { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/darshan-goswami-b09137222/' },
+  { name: 'GitHub', icon: Github, url: site.github },
+  { name: 'LinkedIn', icon: Linkedin, url: site.linkedin },
   { name: 'Email', icon: Mail, url: `mailto:${EMAIL}` },
   { name: 'Phone', icon: Phone, url: `tel:${PHONE_TEL}` },
 ];
@@ -199,12 +200,18 @@ export default function Contact() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{info.label}</p>
-                    <a
-                      href={info.href}
-                      className="text-sm font-medium text-zinc-900 dark:text-white hover:text-blue-500 dark:hover:text-cyan-400 transition-colors break-words"
-                    >
-                      {info.value}
-                    </a>
+                    {info.href ? (
+                      <a
+                        href={info.href}
+                        className="text-sm font-medium text-zinc-900 dark:text-white hover:text-blue-500 dark:hover:text-cyan-400 transition-colors break-words"
+                      >
+                        {info.value}
+                      </a>
+                    ) : (
+                      <span className="block text-sm font-medium text-zinc-900 dark:text-white break-words">
+                        {info.value}
+                      </span>
+                    )}
                   </div>
                   {info.copyable && (
                     <button
@@ -252,8 +259,7 @@ export default function Contact() {
                   <motion.a
                     key={link.name}
                     href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     aria-label={link.name}
                     title={link.name}
                     initial={{ opacity: 0, y: 10 }}

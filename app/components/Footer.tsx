@@ -3,12 +3,12 @@
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import Link from 'next/link';
-import VisitorCounter from './VisitorCounter';
+import { site } from '../data/site';
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, url: 'https://github.com/Darshangoswami07' },
-  { name: 'LinkedIn', icon: Linkedin, url: 'https://www.linkedin.com/in/darshan-goswami-b09137222/' },
-  { name: 'Email', icon: Mail, url: 'mailto:darshangirigoswami07@gmail.com' },
+  { name: 'GitHub', icon: Github, url: site.github },
+  { name: 'LinkedIn', icon: Linkedin, url: site.linkedin },
+  { name: 'Email', icon: Mail, url: `mailto:${site.email}` },
 ];
 
 export default function Footer() {
@@ -72,16 +72,15 @@ export default function Footer() {
                   whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.94 }}
                 >
-                  <Link
+                  <a
                     href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...(link.name === 'Email' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                     aria-label={link.name}
                     title={link.name}
                     className="w-10 h-10 flex items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-blue-500/40 hover:bg-blue-500/10 transition-colors duration-200"
                   >
                     <link.icon size={18} />
-                  </Link>
+                  </a>
                 </motion.div>
               ))}
             </div>
@@ -90,9 +89,8 @@ export default function Footer() {
 
         <div className="relative mt-12 pt-8 border-t border-white/10 flex flex-col items-center gap-4">
           <p className="text-sm text-zinc-500">
-            © {new Date().getFullYear()} Darshan Giri Goswami. All rights reserved.
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
-          <VisitorCounter />
         </div>
       </div>
     </motion.footer>

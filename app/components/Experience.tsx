@@ -2,20 +2,22 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import Link from 'next/link';
 import { experiences, type Experience as ExperienceItem } from '../data/experience';
-import { Briefcase, Rocket, GraduationCap, Code2, MapPin, Calendar, Award } from 'lucide-react';
+import {
+  Rocket,
+  GraduationCap,
+  MapPin,
+  Calendar,
+  Award,
+  Briefcase,
+  ArrowUpRight,
+} from 'lucide-react';
 
 const typeMeta: Record<
   ExperienceItem['type'],
   { label: string; icon: typeof Briefcase; dot: string; ring: string; badge: string }
 > = {
-  work: {
-    label: 'Work',
-    icon: Briefcase,
-    dot: 'bg-blue-500',
-    ring: 'ring-blue-500/20',
-    badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  },
   internship: {
     label: 'Internship',
     icon: Rocket,
@@ -23,12 +25,12 @@ const typeMeta: Record<
     ring: 'ring-cyan-500/20',
     badge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
   },
-  project: {
-    label: 'Project',
-    icon: Code2,
-    dot: 'bg-cyan-500',
-    ring: 'ring-cyan-500/20',
-    badge: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
+  freelance: {
+    label: 'Freelance',
+    icon: Briefcase,
+    dot: 'bg-blue-500',
+    ring: 'ring-blue-500/20',
+    badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
   },
   education: {
     label: 'Education',
@@ -36,6 +38,13 @@ const typeMeta: Record<
     dot: 'bg-blue-500',
     ring: 'ring-blue-500/20',
     badge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+  },
+  training: {
+    label: 'Training',
+    icon: Award,
+    dot: 'bg-violet-500',
+    ring: 'ring-violet-500/20',
+    badge: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
   },
 };
 
@@ -68,15 +77,13 @@ export default function Experience() {
             Experience &amp; Education
           </h2>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            My professional journey, internships, and academic background
+            My professional journey, freelance work and academic background
           </p>
         </motion.div>
 
         <div ref={containerRef} className="relative max-w-4xl mx-auto">
-          {/* Timeline base track */}
           <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-zinc-900/[0.08] dark:bg-white/[0.08] md:-translate-x-1/2" />
 
-          {/* Animated fill that draws in as you scroll */}
           <motion.div
             style={{ scaleY: lineProgress }}
             className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px origin-top bg-linear-to-b from-blue-500 via-cyan-400 to-blue-500 md:-translate-x-1/2"
@@ -97,7 +104,6 @@ export default function Experience() {
                   viewport={{ once: true, margin: '-80px' }}
                   className="relative"
                 >
-                  {/* Timeline node */}
                   <motion.div
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
@@ -127,10 +133,12 @@ export default function Experience() {
                               <Icon className="w-3.5 h-3.5" />
                               {meta.label}
                             </span>
-                            <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
-                              <Calendar className="w-3.5 h-3.5" />
-                              {experience.duration}
-                            </span>
+                            {experience.duration && (
+                              <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                                <Calendar className="w-3.5 h-3.5" />
+                                {experience.duration}
+                              </span>
+                            )}
                           </div>
 
                           <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-1 tracking-tight">
@@ -148,6 +156,16 @@ export default function Experience() {
                           <p className="text-sm text-zinc-600 dark:text-zinc-300 mb-4 leading-relaxed">
                             {experience.description}
                           </p>
+
+                          {experience.relatedProject && (
+                            <Link
+                              href={experience.relatedProject.href}
+                              className="inline-flex items-center gap-1.5 mb-4 text-sm font-medium text-blue-600 dark:text-cyan-400 hover:underline"
+                            >
+                              {experience.relatedProject.label}
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </Link>
+                          )}
 
                           {experience.technologies && (
                             <div className="mb-4">
@@ -171,7 +189,7 @@ export default function Experience() {
                             <div>
                               <h5 className="text-xs font-semibold uppercase tracking-wide text-zinc-500 mb-2 flex items-center">
                                 <Award className="w-3.5 h-3.5 mr-1.5" />
-                                Key Achievements
+                                Highlights
                               </h5>
                               <ul className="text-sm text-zinc-600 dark:text-zinc-300 space-y-1.5">
                                 {experience.achievements.map((achievement, idx) => (

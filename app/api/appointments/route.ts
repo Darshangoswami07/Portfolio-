@@ -3,6 +3,7 @@ import { ZodError } from 'zod';
 import { appointmentSchema } from '../../validators/appointment';
 import { notificationService } from '../../services/notifications/NotificationService';
 import { assertDatabaseReady, isPrismaEnabled, prisma } from '../../../lib/prisma';
+import { site } from '../../data/site';
 
 function escapeHtml(value: string): string {
   return value
@@ -84,7 +85,7 @@ export async function POST(request: Request) {
     `;
 
     const emailSent = await notificationService.sendEmail({
-      to: process.env.EMAIL_USER?.trim() || 'darshangirigoswami07@gmail.com',
+      to: process.env.EMAIL_USER?.trim() || site.email,
       subject: `Meeting Request: ${validatedData.meetingType} - ${validatedData.fullName}`,
       message: htmlMessage,
     });

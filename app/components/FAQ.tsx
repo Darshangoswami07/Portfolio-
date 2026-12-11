@@ -18,7 +18,7 @@ const faqs = [
   {
     question: 'How quickly do you respond to inquiries?',
     answer:
-      'I typically respond within 24 hours. For faster scheduling, use the "Book a Meeting" section above to pick a time directly.',
+      'Use the contact section or the "Book a Meeting" form above to reach out with your project or role details.',
   },
   {
     question: 'Do you take on freelance or contract projects?',

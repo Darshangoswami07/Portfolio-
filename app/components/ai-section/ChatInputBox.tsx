@@ -119,7 +119,7 @@ export function ChatInputBox({ onSendMessage, isLoading, textareaRef, placeholde
         <div className="mt-4 flex flex-wrap gap-3">
           <button
             type="button"
-            onClick={() => setInputValue('Tell me about Darshan Giri Goswami')}
+            onClick={() => setInputValue('Tell me about Darshan Goswami')}
             className="px-4 py-2 rounded-lg text-sm font-medium
                      bg-white/10 dark:bg-slate-900/10 hover:bg-white/20 dark:hover:bg-slate-900/10
                      border border-white/20 dark:border-slate-800/20

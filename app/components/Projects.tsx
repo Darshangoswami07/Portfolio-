@@ -12,21 +12,21 @@ export default function Projects() {
 
   const filters = useMemo(() => {
     const tags = new Set<string>();
-    projects.forEach((project) => project.filterTags.forEach((tag) => tags.add(tag)));
+    projects.forEach((project) => project.stack.forEach((tag) => tags.add(tag)));
     return ['All', ...Array.from(tags).sort()];
   }, []);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((project) => {
-      const matchesFilter =
-        activeFilter === 'All' || project.filterTags.includes(activeFilter);
+      const matchesFilter = activeFilter === 'All' || project.stack.includes(activeFilter);
       if (!matchesFilter) return false;
       if (!q) return true;
       return (
         project.title.toLowerCase().includes(q) ||
-        project.description.toLowerCase().includes(q) ||
-        project.tags.some((tag) => tag.toLowerCase().includes(q))
+        project.problem.toLowerCase().includes(q) ||
+        project.contribution.toLowerCase().includes(q) ||
+        project.stack.some((tag) => tag.toLowerCase().includes(q))
       );
     });
   }, [query, activeFilter]);

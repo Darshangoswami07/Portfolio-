@@ -4,19 +4,17 @@ import { useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ExternalLink, Github, FileText, CheckCircle2, Sparkles } from 'lucide-react';
+import { ExternalLink, Github, FileText, ArrowUpRight, Sparkles } from 'lucide-react';
 import type { Project } from '../data/projects';
 
 const statusStyles: Record<Project['status'], string> = {
   Live: 'bg-green-500/10 text-green-600 dark:text-green-400',
   Completed: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  'In Progress': 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
 };
 
 const statusDot: Record<Project['status'], string> = {
   Live: 'bg-green-500',
   Completed: 'bg-blue-500',
-  'In Progress': 'bg-cyan-500',
 };
 
 interface ProjectCardProps {
@@ -26,18 +24,15 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(y, [0, 1], [8, -8]), { stiffness: 300, damping: 25 });
-  const rotateY = useSpring(useTransform(x, [0, 1], [-8, 8]), { stiffness: 300, damping: 25 });
+  const rotateX = useSpring(useTransform(y, [0, 1], [6, -6]), { stiffness: 300, damping: 25 });
+  const rotateY = useSpring(useTransform(x, [0, 1], [-6, 6]), { stiffness: 300, damping: 25 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width);
     y.set((e.clientY - rect.top) / rect.height);
-    e.currentTarget.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    e.currentTarget.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
   };
 
   const handleMouseLeave = () => {
@@ -62,7 +57,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       >
         <div className="spotlight" />
 
-        {/* Large cover image */}
         <div className="relative aspect-video w-full overflow-hidden bg-linear-to-br from-blue-500/20 via-cyan-400/10 to-zinc-900/5">
           {project.image ? (
             <Image
@@ -79,7 +73,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           )}
           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
-          {/* Status badge */}
           <span
             className={`absolute top-3 left-3 inline-flex items-center gap-1.5 pl-2 pr-2.5 py-1 rounded-full text-xs font-semibold backdrop-blur-md ${statusStyles[project.status]}`}
           >
@@ -96,41 +89,49 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         <div className="p-6 relative z-[1] flex flex-col flex-1" style={{ transform: 'translateZ(30px)' }}>
-          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-2">
+          <h3 className="text-lg font-semibold text-zinc-900 dark:text-white mb-4">
             {project.title}
           </h3>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-4 line-clamp-2 leading-relaxed">
-            {project.description}
-          </p>
 
-          {/* Tech stack */}
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {project.tags.slice(0, 5).map((tag) => (
-              <span
-                key={tag}
-                className="px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full text-xs font-medium"
-              >
-                {tag}
-              </span>
-            ))}
-            {project.tags.length > 5 && (
-              <span className="px-2.5 py-1 text-zinc-500 dark:text-zinc-400 text-xs font-medium">
-                +{project.tags.length - 5} more
-              </span>
+          <div className="space-y-3 mb-4">
+            <div>
+              <h4 className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-1">
+                Problem
+              </h4>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                {project.problem}
+              </p>
+            </div>
+            <div>
+              <h4 className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-1">
+                My contribution
+              </h4>
+              <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                {project.contribution}
+              </p>
+            </div>
+          </div>
+
+          <div className="mb-4">
+            <h4 className="text-[11px] font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400 mb-2">
+              Tech stack
+            </h4>
+            {project.stack.length > 0 ? (
+              <div className="flex flex-wrap gap-1.5">
+                {project.stack.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-300 rounded-full text-xs font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Not listed</p>
             )}
           </div>
 
-          {/* Key features */}
-          <ul className="space-y-1.5 mb-5">
-            {project.features.slice(0, 3).map((feature) => (
-              <li key={feature} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-                <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 dark:text-cyan-400 mt-0.5 shrink-0" />
-                <span className="leading-snug">{feature}</span>
-              </li>
-            ))}
-          </ul>
-
-          {/* Actions */}
           <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4 border-t border-zinc-900/[0.06] dark:border-white/[0.06]">
             {project.githubUrl && (
               <a
@@ -140,7 +141,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
               >
                 <Github size={16} />
-                <span>GitHub</span>
+                <span>Code</span>
               </a>
             )}
             {project.liveUrl && (
@@ -151,16 +152,27 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
               >
                 <ExternalLink size={16} />
-                <span>Live Demo</span>
+                <span>Live demo</span>
               </a>
             )}
-            <Link
-              href={`/projects/${project.slug}`}
-              className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
-            >
-              <FileText size={16} />
-              <span>Case Study</span>
-            </Link>
+            {project.related && (
+              <Link
+                href={project.related.href}
+                className="flex items-center gap-1.5 text-sm font-medium text-blue-600 dark:text-cyan-400 hover:underline"
+              >
+                {project.related.label}
+                <ArrowUpRight size={14} />
+              </Link>
+            )}
+            {project.slug !== 'trackflow' && (
+              <Link
+                href={`/projects/${project.slug}`}
+                className="flex items-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors"
+              >
+                <FileText size={16} />
+                <span>Case study</span>
+              </Link>
+            )}
           </div>
         </div>
       </motion.div>

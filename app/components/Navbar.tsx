@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Search, Github } from 'lucide-react';
+import { Search, MessageCircle } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const navItems = [
@@ -16,8 +16,6 @@ const navItems = [
   { name: 'Resume', href: '#resume' },
   { name: 'Contact', href: '#contact' },
 ];
-
-const githubUrl = 'https://github.com/Darshangoswami07';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -149,18 +147,6 @@ export default function Navbar() {
                 const isActive = activeSection === item.href;
                 return (
                   <div key={item.name} className="flex items-center">
-                    {item.name === 'Resume' && (
-                      <a
-                        href={githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="GitHub profile"
-                        title="GitHub"
-                        className="group relative p-2 mr-0.5 rounded-full text-zinc-600 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-zinc-900/5 dark:hover:bg-white/10 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
-                      >
-                        <Github size={16} />
-                      </a>
-                    )}
                     <button
                       onClick={() => handleNavClick(item.href)}
                       aria-current={isActive ? 'location' : undefined}
@@ -187,6 +173,17 @@ export default function Navbar() {
             </div>
 
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event('ai-assistant:toggle'))}
+                aria-label="Open AI assistant"
+                title="AI assistant"
+                className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-900/[0.08] dark:border-white/10 bg-zinc-900/[0.02] dark:bg-white/[0.03] text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-blue-500 dark:hover:text-cyan-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
+              >
+                <MessageCircle size={13} />
+                AI
+              </button>
+
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event('command-palette:toggle'))}
@@ -256,18 +253,6 @@ export default function Navbar() {
                 const isActive = activeSection === item.href;
                 return (
                   <div key={item.name}>
-                    {item.name === 'Resume' && (
-                      <a
-                        href={githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={isOpen ? 0 : -1}
-                        className="flex items-center gap-2 w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-zinc-900/5 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/60"
-                      >
-                        <Github size={15} />
-                        GitHub
-                      </a>
-                    )}
                     <button
                       onClick={() => handleNavClick(item.href)}
                       aria-current={isActive ? 'location' : undefined}

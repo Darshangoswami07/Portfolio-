@@ -1,120 +1,97 @@
-import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import AppChrome from "./components/AppChrome";
+import type { Metadata, Viewport } from 'next';
+import { Geist, Geist_Mono } from 'next/font/google';
+import './globals.css';
+import AppChrome from './components/AppChrome';
+import { site, siteUrl } from './data/site';
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-geist-sans',
+  subsets: ['latin'],
+  display: 'swap',
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
+  variable: '--font-geist-mono',
+  subsets: ['latin'],
+  display: 'swap',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-rouge-ten-ric6b2uei5.vercel.app";
-const title = "Darshan Giri Goswami — Full Stack Software Developer";
+const title = `${site.name} — ${site.title}`;
 const description =
-  "Portfolio of Darshan Giri Goswami, a Full Stack Software Developer skilled in React.js, Node.js, Express.js, MongoDB, Python, FastAPI, and React Native. Explore projects, experience, and get in touch.";
+  'Portfolio of Darshan Goswami, a Full Stack Developer and MERN Stack Developer. Explore projects, experience, skills, certifications and get in touch.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: title,
-    template: "%s | Darshan Giri Goswami",
+    template: `%s | ${site.name}`,
   },
   description,
+  applicationName: `${site.name} Portfolio`,
   keywords: [
-    "Darshan Giri Goswami",
-    "Full Stack Developer",
-    "Software Developer",
-    "MERN Stack Developer",
-    "React Developer",
-    "Node.js Developer",
-    "Python Developer",
-    "FastAPI Developer",
-    "React Native Developer",
-    "Web Developer Portfolio",
+    site.name,
+    'Full Stack Developer',
+    'MERN Stack Developer',
+    'React Developer',
+    'Node.js Developer',
+    'Web Developer Portfolio',
   ],
-  authors: [{ name: "Darshan Giri Goswami" }],
-  creator: "Darshan Giri Goswami",
-  alternates: {
-    canonical: "/",
-  },
+  authors: [{ name: site.name }],
+  creator: site.name,
+  alternates: { canonical: '/' },
   openGraph: {
-    type: "website",
+    type: 'website',
     url: siteUrl,
     title,
     description,
-    siteName: "Darshan Giri Goswami Portfolio",
+    siteName: `${site.name} Portfolio`,
     images: [
       {
-        url: "/images/darshan-2.jpg",
+        url: '/images/darshan-2.jpg',
         width: 768,
         height: 1024,
-        alt: "Darshan Giri Goswami",
+        alt: site.name,
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: 'summary_large_image',
     title,
     description,
-    images: ["/images/darshan-2.jpg"],
+    images: ['/images/darshan-2.jpg'],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-    },
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
 };
 
 export const viewport: Viewport = {
-  width: "device-width",
+  width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: '(prefers-color-scheme: light)', color: '#fafaf9' },
+    { media: '(prefers-color-scheme: dark)', color: '#09090b' },
   ],
 };
 
 const personJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Darshan Giri Goswami",
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
   url: siteUrl,
   image: `${siteUrl}/images/darshan-2.jpg`,
-  jobTitle: "Full Stack Software Developer",
+  jobTitle: site.title,
+  email: site.email,
   description,
-  sameAs: [
-    "https://github.com/Darshangoswami07",
-    "https://www.linkedin.com/in/darshan-goswami-b09137222/",
-  ],
-  knowsAbout: [
-    "React.js",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "TypeScript",
-    "Next.js",
-    "Python",
-    "FastAPI",
-    "React Native",
-  ],
+  sameAs: [site.github, site.linkedin],
+  knowsAbout: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'TypeScript'],
 };
 
 const themeInitScript = `
 (function () {
   try {
-    // Dark mode is the default; a stored explicit choice (from the toggle)
-    // always wins, and falls back to dark rather than system preference.
     var stored = localStorage.getItem('site-theme');
     var isDark = stored ? stored === 'dark' : true;
     document.documentElement.classList.add(isDark ? 'theme-dark' : 'theme-light');
