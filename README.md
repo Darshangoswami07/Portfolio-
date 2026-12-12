@@ -57,6 +57,16 @@ Add these in **Vercel → Project → Settings → Environment Variables** (and 
 
 Generate `ADMIN_SESSION_SECRET` separately in the same way (it must be at least 16 characters). Store both only in `.env.local` and in Vercel — never commit them; `.env*` is gitignored.
 
+### Publishing a CV file
+
+The latest CV supplied by email is staged at `assets/cv/Darshan_Giri_Goswami_Professional_CV_Final.pdf`. Once `BLOB_READ_WRITE_TOKEN` is set, publish it with:
+
+```powershell
+npm run cv:upload
+```
+
+This validates the PDF and 4 MB limit, then overwrites the same Vercel Blob path the site reads. The public View/Download buttons update without a redeploy. You can pass another file: `npm run cv:upload -- path\to\cv.pdf`. You can also upload/replace/remove from the **Admin login** area in the Resume card or at `/admin`.
+
 ### Optional existing services
 
 | Variable | Purpose |
