@@ -1,17 +1,17 @@
 import { NextResponse } from 'next/server';
-import { readMemoryCv } from '@/lib/cv-store';
+import { readCvFile } from '@/lib/cv-store';
 
-/** Only used by the dev-only in-memory CV store; production serves from Vercel Blob. */
+/** Serves the real staged CV when public blob storage is not configured. */
 export async function GET(request: Request) {
-  const bytes = await readMemoryCv();
-  if (!bytes) return NextResponse.json({ error: 'No CV is currently available.' }, { status: 404 });
+  const file = await readCvFile();
+  if (!file) return NextResponse.json({ error: 'No CV is currently available.' }, { status: 404 });
 
   const wantsDownload = new URL(request.url).searchParams.has('download');
-  const buffer = Uint8Array.from(bytes).buffer as ArrayBuffer;
+  const buffer = Uint8Array.from(file.bytes).buffer as ArrayBuffer;
   return new NextResponse(new Blob([buffer], { type: 'application/pdf' }), {
     headers: {
       'Content-Type': 'application/pdf',
-      'Content-Disposition': `${wantsDownload ? 'attachment' : 'inline'}; filename="Darshan_Goswami_CV.pdf"`,
+      'Content-Disposition': `${wantsDownload ? 'attachment' : 'inline'}; filename="${file.filename}"`,
       'Cache-Control': 'no-store',
     },
   });

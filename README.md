@@ -9,7 +9,8 @@ A responsive portfolio built with **Next.js 15 (App Router)**, **React 19**, **T
 - Short hero with Projects / CV / Contact actions
 - About, Experience, Education, Certifications & Training, Skills and Projects sections
 - Project cards with problem, contribution, tech stack and verified links
-- Private `/admin` CV manager plus inline Admin controls in the Resume card (login, upload, replace, preview, confirmed removal, logout)
+- Public Resume card with View Resume / Download CV (no login) and compact preview
+- Private `/admin` CV manager (login, upload, replace, preview, confirmed removal, logout)
 - Public View / Download CV buttons that always use the latest stored PDF, with "Last updated"
 - AI assistant, appointment form, contact links
 - SEO metadata, Open Graph / Twitter previews, sitemap and robots
@@ -65,7 +66,9 @@ The latest CV supplied by email is staged at `assets/cv/Darshan_Giri_Goswami_Pro
 npm run cv:upload
 ```
 
-This validates the PDF and 4 MB limit, then overwrites the same Vercel Blob path the site reads. The public View/Download buttons update without a redeploy. You can pass another file: `npm run cv:upload -- path\to\cv.pdf`. You can also upload/replace/remove from the **Admin login** area in the Resume card or at `/admin`.
+This validates the PDF and 4 MB limit, then overwrites the same Vercel Blob path the site reads. The public View/Download buttons update without a redeploy. You can pass another file: `npm run cv:upload -- path\to\cv.pdf`.
+
+All management happens at `/admin` after login — the public Resume card never shows admin controls. When no Blob token is configured, the site serves the staged PDF above as a read-only published CV; admin uploads/deletes require `BLOB_READ_WRITE_TOKEN` (or `CV_STORE=memory` in local development).
 
 ### Optional existing services
 
@@ -82,7 +85,7 @@ This validates the PDF and 4 MB limit, then overwrites the same Vercel Blob path
 2. Create a Vercel Blob store and add `BLOB_READ_WRITE_TOKEN` to the project environment variables.
 3. Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (also in Vercel).
 4. Set `NEXT_PUBLIC_SITE_URL` to the deployed URL, then redeploy.
-5. Open the **Admin login** link in the Resume card (or `/admin/login`), sign in and upload a PDF there. Public View / Download buttons appear as soon as the file is stored.
+5. Sign in at `/admin/login` and use the admin panel to upload, replace or delete the CV. Public View Resume / Download CV buttons appear as soon as a file is published.
 
 Server-side rules: mutations require a valid signed session cookie; only `application/pdf` files up to 4 MB are accepted and the PDF signature is checked. Passwords and tokens are never sent to the browser.
 

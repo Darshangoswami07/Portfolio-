@@ -7,6 +7,11 @@ import Link from 'next/link';
 import type { CvInfo } from '@/lib/cv-store';
 import { site } from '@/app/data/site';
 
+function formatSize(bytes: number | null): string {
+  if (!bytes) return 'unknown size';
+  return `${(bytes / 1024).toFixed(0)} KB`;
+}
+
 function formatDate(value: string | null): string {
   if (!value) return 'Unknown';
   const date = new Date(value);
@@ -59,7 +64,14 @@ export default function AdminDashboard({ initialCv }: { initialCv: CvInfo }) {
       const response = await fetch('/api/admin/cv', { method: 'DELETE' });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error ?? 'Delete failed.');
-      setCv({ exists: false, url: null, filename: 'Darshan_Goswami_CV.pdf', updatedAt: null });
+      setCv({
+        exists: false,
+        url: null,
+        filename: 'Darshan_Goswami_CV.pdf',
+        updatedAt: null,
+        size: null,
+        mimeType: 'application/pdf',
+      });
       setMessage({ text: 'CV removed. Public buttons are now hidden.', error: false });
       setConfirming(false);
     } catch (error) {
@@ -155,7 +167,9 @@ export default function AdminDashboard({ initialCv }: { initialCv: CvInfo }) {
                 Current CV
               </h2>
               <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                {cv.exists ? `Last updated: ${formatDate(cv.updatedAt)}` : 'No CV uploaded'}
+                {cv.exists
+                  ? `${cv.filename} · PDF · ${formatSize(cv.size)} · Last updated: ${formatDate(cv.updatedAt)}`
+                  : 'No CV uploaded'}
               </p>
             </div>
             {cv.exists && (

@@ -13,6 +13,8 @@ export default async function AdminPage() {
     url: null,
     filename: 'Darshan_Goswami_CV.pdf',
     updatedAt: null,
+    size: null,
+    mimeType: 'application/pdf',
   }));
 
   return <AdminDashboard initialCv={cv} />;
